@@ -1,4 +1,4 @@
--- PROPOSTA para aprovação. Ainda não foi aplicada em nenhum projeto Supabase.
+-- Aplicado no projeto Supabase "diario-de-obra" (São Paulo).
 
 create schema if not exists private;
 
@@ -211,12 +211,6 @@ begin
       using ((select private.perfil()) is not null)', t);
   end loop;
 
-  foreach t in array array['fornecedores','pendencias','atualizacoes','avisos_obra',
-    'eventos','evento_periodos'] loop
-    execute format('create policy gravar on public.%I for all to authenticated
-      using ((select private.perfil()) in (''ADM'',''TECNICO''))
-      with check ((select private.perfil()) in (''ADM'',''TECNICO''))', t);
-  end loop;
 end $$;
 
 create policy criar on public.obras for insert to authenticated
@@ -227,9 +221,20 @@ create policy editar on public.obras for update to authenticated
 create policy apagar on public.obras for delete to authenticated
   using ((select private.perfil()) = 'ADM');
 
-create policy gravar on public.comentarios_quinzenais for all to authenticated
-  using ((select private.perfil()) = 'ADM')
-  with check ((select private.perfil()) = 'ADM');
+-- Gravação: ADM e TECNICO; comentário quinzenal só ADM.
+do $$
+declare t text; quem text;
+begin
+  foreach t in array array['fornecedores','pendencias','atualizacoes','avisos_obra',
+    'eventos','evento_periodos','comentarios_quinzenais'] loop
+    quem := case when t = 'comentarios_quinzenais'
+      then '(select private.perfil()) = ''ADM'''
+      else '(select private.perfil()) in (''ADM'',''TECNICO'')' end;
+    execute format('create policy criar on public.%I for insert to authenticated with check (%s)', t, quem);
+    execute format('create policy editar on public.%I for update to authenticated using (%s) with check (%s)', t, quem, quem);
+    execute format('create policy apagar on public.%I for delete to authenticated using (%s)', t, quem);
+  end loop;
+end $$;
 
 -- Perfis: todos leem os nomes; a gestão de usuários é feita no painel.
 grant select on public.perfis to authenticated;

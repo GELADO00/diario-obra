@@ -1,6 +1,6 @@
-# Desenho das tabelas no Supabase (para aprovação)
+# Desenho das tabelas no Supabase (aprovado)
 
-Nada foi criado no Supabase. O SQL completo está em `schema.sql`, testado num Postgres 16 local.
+Criado no projeto `diario-de-obra` (São Paulo). SQL em `schema.sql`. Login por nome e senha, como hoje. O app ainda usa a planilha.
 
 ## Tabelas
 
