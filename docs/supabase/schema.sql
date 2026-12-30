@@ -47,9 +47,9 @@ create table public.obras (
   inicio               date,
   prazo_dias           integer,
   aditivo_dias         integer not null default 0,
-  prazo_informado      date,                   -- só para obra antiga sem início/dias
+  prazo_informado      date,                   -- vale no lugar do cálculo (dados antigos)
   prazo_final          date generated always as
-                         (coalesce(inicio + (prazo_dias + aditivo_dias - 1), prazo_informado)) stored,
+                         (coalesce(prazo_informado, inicio + (prazo_dias + aditivo_dias - 1))) stored,
   status               text not null default 'andamento' check (status in
                          ('planejamento','andamento','pausada','concluida','processo_administrativo')),
   status_original      text,
@@ -155,6 +155,10 @@ begin
     raise exception 'Apenas ADM pode finalizar obras' using errcode = '42501';
   end if;
   if tg_op = 'UPDATE' then
+    if (new.inicio, new.prazo_dias, new.aditivo_dias)
+       is distinct from (old.inicio, old.prazo_dias, old.aditivo_dias) then
+      new.prazo_informado := null;
+    end if;
     new.versao := old.versao + 1;
     new.atualizado_em := now();
   end if;

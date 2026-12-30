@@ -32,7 +32,7 @@ Esconder a aba Atualizações do Gestor e os relatórios do Leitor continua send
 ## O que muda em relação a hoje
 
 - Fiscal, responsável e fornecedor continuam como texto; há um vínculo opcional com usuário e fornecedor.
-- O prazo final passa a ser calculado pelo banco: início + dias + aditivo - 1.
+- O prazo final passa a ser calculado pelo banco: início + dias + aditivo - 1. Datas antigas que divergem são preservadas até alguém editar o prazo.
 - `id_legado` guarda o ID atual, para conferir a cópia e repeti-la sem duplicar.
 - Duas pessoas editando itens diferentes da mesma obra deixam de se sobrescrever.
 
