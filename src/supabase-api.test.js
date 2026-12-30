@@ -31,7 +31,7 @@ describe("conversão banco <-> app", () => {
     expect(r).toEqual({ gravar: [{ id: 3, t: "c" }], remover: ["2"] });
   });
   it("monta o e-mail interno da matrícula", () => {
-    expect(emailDaMatricula(" C028269 ")).toBe("c028269@diario-obra.local");
+    expect(emailDaMatricula(" C000000 ")).toBe("c000000@diario-obra.local");
   });
 });
 
