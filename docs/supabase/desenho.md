@@ -1,12 +1,12 @@
 # Desenho das tabelas no Supabase (aprovado)
 
-Criado no projeto `diario-de-obra` (São Paulo). SQL em `schema.sql`. Login por nome e senha, como hoje. O app ainda usa a planilha.
+Criado no projeto `diario-de-obra` (São Paulo). SQL em `schema.sql`. Login por matrícula e senha. O app ainda usa a planilha.
 
 ## Tabelas
 
 | Tabela | O que guarda | Hoje na planilha |
 |---|---|---|
-| `perfis` | nome, perfil, ativo (senha fica no login do Supabase) | aba Usuarios |
+| `perfis` | matrícula, nome, perfil, ativo (senha fica no login do Supabase) | aba Usuarios |
 | `obras` | dados principais da obra | aba DiarioObra |
 | `pendencias` | pendências da obra | texto dentro da obra |
 | `atualizacoes` | histórico de atualizações | texto dentro da obra |

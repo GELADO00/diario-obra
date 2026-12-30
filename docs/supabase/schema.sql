@@ -7,10 +7,11 @@ create schema if not exists private;
 create table public.perfis (
   id      uuid primary key references auth.users (id) on delete cascade,
   nome    text not null,
+  matricula text not null,               -- usada para entrar; única
   perfil  text not null check (perfil in ('ADM','TECNICO','GESTOR','LEITOR')),
   ativo   boolean not null default true
 );
-create unique index perfis_nome_uq on public.perfis (lower(nome));
+create unique index perfis_matricula_uq on public.perfis (upper(matricula));
 
 -- Perfil de quem está logado (null = sem acesso). Fica fora da API.
 create function private.perfil() returns text
