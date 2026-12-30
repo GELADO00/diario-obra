@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diário de Obra (TESTE)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F0E8;--paper:#FFFEF9;--ink:#1C1917;--muted:#78716C;--border:#E8DFC8;--border2:#D4C9B0;--amber:#D97706;--blue:#3B82F6;--green:#10B981;--red:#EF4444;--gold:#92400E;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;}
+
+/* LOGIN */
+.login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--ink);}
+.login-box{background:var(--paper);border-radius:16px;padding:48px 40px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,0.4);}
+.login-logo{text-align:center;margin-bottom:32px;}
+.login-logo .icon{font-size:48px;display:block;margin-bottom:12px;}
+.login-logo h1{font-size:26px;color:var(--ink);}
+.login-logo p{color:var(--muted);font-size:14px;margin-top:4px;}
+.login-error{background:#FEE2E2;color:#EF4444;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px;display:none;}
+
+/* HEADER */
+header{background:var(--ink);color:var(--bg);padding:0 28px;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.3);}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo{display:flex;align-items:center;gap:12px;font-family:'Playfair Display',serif;font-size:22px;font-weight:900;}
+.user-info{display:flex;align-items:center;gap:12px;font-size:13px;color:#D4C9B0;}
+.user-badge{background:rgba(255,255,255,0.1);padding:4px 12px;border-radius:20px;font-weight:600;}
+.btn-logout{background:transparent;border:1px solid rgba(255,255,255,0.2);color:#D4C9B0;cursor:pointer;padding:6px 14px;border-radius:6px;font-size:12px;font-family:'Source Sans 3',sans-serif;transition:all .15s;}
+.btn-logout:hover{background:rgba(255,255,255,0.1);}
+
+/* MAIN */
+main{max-width:1200px;margin:0 auto;padding:32px 24px;}
+
+/* FILTROS */
+.filtros{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px;align-items:flex-end;}
+.filtro-group{display:flex;flex-direction:column;gap:5px;}
+.filtro-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.filtro-select{padding:8px 28px 8px 12px;border:1.5px solid var(--border2);border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:13px;background:var(--paper);color:var(--ink);outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2378716C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;min-width:160px;width:100%;}
+.filtro-select:focus{border-color:var(--gold);}
+.search-wrap{position:relative;flex:1;min-width:200px;}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:15px;}
+.search-input{width:100%;padding:8px 12px 8px 36px;border:1.5px solid var(--border2);border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:13px;background:var(--paper);color:var(--ink);outline:none;}
+.search-input:focus{border-color:var(--gold);}
+.btn-limpar{padding:8px 16px;border:1.5px solid var(--border2);border-radius:8px;background:transparent;color:var(--muted);font-family:'Source Sans 3',sans-serif;font-size:13px;cursor:pointer;}
+.btn-limpar:hover{background:var(--border);}
+
+/* BOTÕES */
+.btn{cursor:pointer;border:none;font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:13px;border-radius:8px;padding:9px 18px;transition:all .15s;display:inline-flex;align-items:center;gap:6px;}
+.btn:hover{opacity:.88;transform:translateY(-1px);}
+.btn-dark{background:var(--ink);color:var(--bg);}
+.btn-amber{background:var(--amber);color:#fff;}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}
+.btn-red{background:var(--red);color:#fff;}
+.btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--border2);}
+.btn-ghost:hover{background:var(--border);}
+
+/* INPUTS */
+.input{width:100%;padding:10px 14px;border:1.5px solid var(--border2);border-radius:7px;font-family:'Source Sans 3',sans-serif;font-size:14px;background:var(--paper);color:var(--ink);outline:none;transition:border .15s;}
+.input:focus{border-color:var(--gold);}
+textarea.input{resize:vertical;min-height:80px;}
+select.input{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2378716C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
+.field-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em;}
+
+/* CARDS */
+.card{background:var(--paper);border-radius:12px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.obra-card{cursor:pointer;padding:22px;position:relative;overflow:hidden;transition:box-shadow .2s,transform .15s;}
+.obra-card:hover{box-shadow:0 10px 30px rgba(0,0,0,.12);transform:translateY(-2px);}
+.stripe{position:absolute;top:0;left:0;right:0;height:4px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.progress-bar{height:8px;background:var(--border);border-radius:5px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--amber));border-radius:5px;transition:width .4s;}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;}
+
+/* CONTAGEM */
+.resumo{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
+.resumo-item{background:var(--paper);border:1px solid var(--border);border-radius:10px;padding:12px 18px;font-size:13px;display:flex;align-items:center;gap:8px;}
+.resumo-num{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;}
+
+/* ABAS */
+.abas{display:flex;border-bottom:1.5px solid var(--border);margin-bottom:24px;gap:4px;}
+.aba{background:none;border:none;border-bottom:2.5px solid transparent;cursor:pointer;padding:10px 18px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;color:var(--muted);transition:all .15s;margin-bottom:-1.5px;}
+.aba.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+/* META BOXES */
+.meta-boxes{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;}
+.meta-box{background:var(--bg);padding:10px 16px;border-radius:9px;font-size:13px;min-width:100px;}
+.meta-label{color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
+.meta-value{font-weight:700;font-size:15px;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px);}
+.modal-overlay.open{display:flex;animation:fadeIn .2s;}
+.modal-box{background:var(--paper);border-radius:14px;padding:32px;width:100%;max-width:520px;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:slideUp .2s;max-height:90vh;overflow-y:auto;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* LOADING / TOAST */
+.loading-overlay{display:none;position:fixed;inset:0;background:rgba(245,240,232,.85);z-index:999;align-items:center;justify-content:center;flex-direction:column;gap:16px;backdrop-filter:blur(4px);}
+.loading-overlay.show{display:flex;}
+.spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:28px;right:28px;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;font-size:14px;z-index:9999;display:none;box-shadow:0 8px 24px rgba(0,0,0,.3);}
+.toast.show{display:block;animation:slideUp .2s;}
+.toast.erro{background:var(--red);}
+
+/* GERAL GRID */
+.geral-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+
+/* MISC */
+.remove-btn{background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px;padding:2px 6px;border-radius:4px;}
+.remove-btn:hover{color:var(--red);}
+.empty{color:var(--muted);font-size:14px;padding:20px 0;}
+input[type=range]{width:100%;accent-color:var(--amber);margin-top:8px;cursor:pointer;}
+.pend-item{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:10px;}
+.pend-item input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);cursor:pointer;flex-shrink:0;}
+.aviso-item{padding:16px 18px;margin-bottom:12px;border-left:4px solid var(--blue);}
+
+@media(max-width:640px){.geral-grid,.grid{grid-template-columns:1fr;}.filtros{flex-direction:column;}}
+
+/* RELATÓRIO PDF */
+.rel-section{margin-bottom:28px;}
+.rel-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--gold);border-bottom:2px solid var(--border);padding-bottom:8px;margin-bottom:16px;}
+.rel-obra{padding:14px 16px;border:1px solid var(--border);border-radius:8px;margin-bottom:10px;background:var(--paper);}
+.rel-obra-nome{font-weight:700;font-size:15px;margin-bottom:4px;}
+.rel-obra-info{font-size:13px;color:var(--muted);margin-bottom:6px;}
+.rel-obra-status{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;margin-bottom:6px;}
+.rel-pend{font-size:13px;color:var(--red);margin-top:4px;}
+
+@media print {
+  body * { visibility: hidden; }
+  #relatorio-print, #relatorio-print * { visibility: visible; }
+  #relatorio-print { position: fixed; top: 0; left: 0; width: 100%; padding: 20px; background: white; }
+  .no-print { display: none !important; }
+}
+
+/* MENU ITEMS */
+.menu-section-label{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);padding:14px 20px 5px;}
+.menu-item{display:flex;align-items:center;gap:11px;width:calc(100% - 16px);margin:1px 8px;padding:9px 12px;background:none;border:none;border-radius:8px;color:rgba(255,255,255,.6);font-family:'Source Sans 3',sans-serif;font-size:13.5px;font-weight:500;cursor:pointer;text-align:left;transition:background .15s,color .15s;}
+.menu-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.9);}
+.menu-item.active{background:rgba(217,119,6,.2);color:#FCD34D;}
+.menu-icon{width:18px;text-align:center;flex-shrink:0;font-size:15px;}
+.menu-divider{height:1px;background:rgba(255,255,255,.08);margin:6px 16px;}
+.menu-user-wrap{display:flex;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid rgba(255,255,255,.08);flex-shrink:0;}
+.menu-user-avatar{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:white;flex-shrink:0;}
+
+/* AVISOS */
+.bell-btn{position:relative;background:none;border:none;color:rgba(255,255,255,.75);cursor:pointer;padding:6px 8px;border-radius:8px;transition:background .15s;font-size:20px;line-height:1;}
+.bell-btn:hover{background:rgba(255,255,255,.1);}
+.bell-badge{position:absolute;top:1px;right:1px;min-width:16px;height:16px;background:#EF4444;border-radius:8px;font-size:10px;font-weight:700;color:white;display:flex;align-items:center;justify-content:center;padding:0 4px;pointer-events:none;}
+.avisos-dropdown{position:fixed;top:64px;right:16px;width:340px;background:var(--paper);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18);z-index:2000;display:none;overflow:hidden;}
+.avisos-dropdown.open{display:block;animation:slideUp .15s;}
+.aviso-card{padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s;}
+.aviso-card:last-child{border-bottom:none;}
+.aviso-card:hover{background:var(--bg);}
+.aviso-card.nao-lido{background:#FFFBF0;}
+.aviso-card.nao-lido:hover{background:#FEF3C7;}
+.aviso-tipo-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+.aviso-msg{font-size:13px;font-weight:600;color:var(--ink);line-height:1.4;}
+.aviso-obra{font-size:12px;color:var(--amber);margin-top:2px;}
+.aviso-meta{font-size:11px;color:var(--muted);margin-top:3px;}
+</style>
+</head>
+<body>
+
+<!-- TELA DE LOGIN -->
+<div style="position:fixed;bottom:0;left:0;right:0;z-index:2000;background:#7C3AED;color:white;text-align:center;font-size:12px;font-weight:700;padding:4px;pointer-events:none">VERSÃO DE TESTE (Supabase) — o que for feito aqui não vai para a planilha</div>
+
+<div class="modal-overlay" id="modal-senha" style="z-index:1500">
+  <div class="modal-box" style="max-width:420px">
+    <h3 style="font-size:20px;margin-bottom:8px">Crie sua senha</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">A senha que você recebeu é provisória. Escolha uma nova, com pelo menos 8 caracteres.</p>
+    <div class="login-error" id="senha-error"></div>
+    <label class="field-label">Nova senha</label><input class="input" id="senha-nova" type="password">
+    <label class="field-label" style="margin-top:10px">Repita a nova senha</label><input class="input" id="senha-repete" type="password" onkeydown="if(event.key==='Enter')salvarNovaSenha()">
+    <button class="btn btn-dark" style="width:100%;justify-content:center;margin-top:18px" onclick="salvarNovaSenha()">Salvar senha</button>
+  </div>
+</div>
+
+<div id="login-screen" class="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <span class="icon">🏗️</span>
+      <h1>Diário de Obra</h1>
+      <p>Faça login para continuar</p>
+    </div>
+    <div class="login-error" id="login-error"></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <label class="field-label">Matrícula</label>
+        <input class="input" id="login-user" placeholder="Ex: C000000" autocomplete="username" onkeydown="if(event.key==='Enter')fazerLogin()">
+      </div>
+      <div>
+        <label class="field-label">Senha</label>
+        <input class="input" id="login-pass" type="password" placeholder="Sua senha" onkeydown="if(event.key==='Enter')fazerLogin()">
+      </div>
+      <button class="btn btn-dark" style="width:100%;justify-content:center;padding:12px;font-size:15px;margin-top:8px" onclick="fazerLogin()">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MENU LATERAL -->
+<div id="menu-lateral" style="position:fixed;top:0;left:-240px;width:220px;height:100%;background:#1C1917;z-index:1000;transition:left .3s ease;display:flex;flex-direction:column;overflow:hidden">
+  <div style="padding:16px 18px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.08)">
+    <div style="display:flex;align-items:center;gap:9px">
+      <div style="width:30px;height:30px;background:var(--amber);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;color:white;font-size:16px;flex-shrink:0">E</div>
+      <span style="font-size:14px;font-weight:700;color:white;white-space:nowrap">Diário de Obra</span>
+    </div>
+    <button onclick="toggleMenu()" id="btn-fechar-menu" style="background:none;border:none;color:rgba(255,255,255,.4);font-size:18px;cursor:pointer;padding:4px;line-height:1">✕</button>
+  </div>
+  <nav style="flex:1;overflow-y:auto;padding:6px 0">
+    <span class="menu-section-label">Principal</span>
+    <button onclick="navegarVisaoGeral()" class="menu-item" id="menu-visaogeral">
+      <span class="menu-icon">🏠</span>Visão Geral
+    </button>
+    <button onclick="navegarPara('calendario','calendario')" class="menu-item" id="menu-calendario">
+      <span class="menu-icon">📅</span>Calendário
+    </button>
+    <button onclick="verCentralAvisos()" class="menu-item" id="menu-avisos">
+      <span class="menu-icon">🔔</span>Avisos<span id="menu-avisos-badge" style="display:none;background:#EF4444;color:white;border-radius:8px;font-size:10px;font-weight:700;padding:1px 6px;margin-left:6px">0</span>
+    </button>
+    <button onclick="verRelatorios()" class="menu-item" id="menu-relatorios">
+      <span class="menu-icon">📊</span>Relatórios
+    </button>
+    <button onclick="verFornecedores()" class="menu-item" id="menu-fornecedores">
+      <span class="menu-icon">🏢</span>Fornecedores
+    </button>
+  </nav>
+  <div class="menu-user-wrap">
+    <div class="menu-user-avatar" id="menu-user-avatar">?</div>
+    <div style="flex:1;min-width:0;overflow:hidden">
+      <div id="menu-user-name-sidebar" style="font-size:13px;color:white;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">—</div>
+      <div id="menu-user-role-sidebar" style="font-size:11px;color:rgba(255,255,255,.4)">—</div>
+    </div>
+    <button onclick="logout()" style="background:none;border:none;color:rgba(255,255,255,.35);cursor:pointer;font-size:18px;padding:4px;flex-shrink:0" title="Sair">↩</button>
+  </div>
+</div>
+<div id="menu-overlay" onclick="toggleMenu()" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:999"></div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+  <header>
+    <div class="header-inner">
+      <button onclick="toggleMenu()" id="btn-menu" style="background:none;border:none;color:white;font-size:22px;cursor:pointer;padding:4px 8px;margin-right:8px">☰</button>
+      <div class="logo">🏗️ Diário de Obra</div>
+      <div class="user-info">
+        <span id="user-nome-header"></span>
+        <span class="user-badge" id="user-perfil-header"></span>
+        <div style="position:relative">
+          <button class="bell-btn" id="btn-bell" onclick="toggleDropdownAvisos()" title="Avisos">
+            🔔<span class="bell-badge" id="bell-badge" style="display:none">0</span>
+          </button>
+          <div class="avisos-dropdown" id="avisos-dropdown">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+              <span style="font-weight:700;font-size:14px">Avisos</span>
+              <button onclick="verCentralAvisos()" style="background:none;border:none;color:var(--amber);font-size:12px;cursor:pointer;font-weight:600">Ver todos →</button>
+            </div>
+            <div id="dropdown-avisos-lista"></div>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="logout()">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- BANNER DADOS DESATUALIZADOS (cache local) -->
+    <div id="banner-offline" style="display:none;align-items:center;gap:12px;flex-wrap:wrap;background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#92400E;padding:10px 20px;font-size:13px;font-weight:600">
+      <span style="font-size:16px">⚠️</span>
+      <span id="banner-offline-txt" style="flex:1;min-width:200px"></span>
+      <button class="btn btn-ghost" style="font-size:12px;white-space:nowrap" onclick="carregar()">🔄 Tentar novamente</button>
+    </div>
+
+    <!-- AVISOS -->
+    <div id="view-avisos" style="display:none"></div>
+
+    <!-- RELATÓRIOS -->
+    <div id="view-relatorios" style="display:none"></div>
+
+    <!-- FORNECEDORES -->
+    <div id="view-fornecedores" style="display:none"></div>
+
+    <!-- CALENDÁRIO -->
+    <div id="view-calendario" style="display:none;padding:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-ghost" onclick="navMes(-1)">◀</button>
+          <span id="cal-titulo" style="font-size:18px;font-weight:700;min-width:180px;text-align:center"></span>
+          <button class="btn btn-ghost" onclick="navMes(1)">▶</button>
+          <button class="btn btn-ghost" onclick="irHoje()">Hoje</button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-dark" id="btn-cal-mensal" onclick="setVistaCalendario('mensal')" style="font-size:12px">📅 Mensal</button>
+          <button class="btn btn-ghost" id="btn-cal-lista" onclick="setVistaCalendario('lista')" style="font-size:12px">📋 Lista</button>
+          <button class="btn btn-amber" id="btn-novo-evento" onclick="abrirModalEvento(null)" style="font-size:12px">+ Novo Evento</button>
+        </div>
+      </div>
+      <div id="cal-conteudo"></div>
+    </div>
+
+    <!-- LISTA -->
+    <div id="view-lista">
+      <!-- Filtros -->
+      <div class="filtros">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input class="search-input" id="busca" placeholder="Buscar obra..." oninput="renderLista()">
+        </div>
+        <div class="filtro-group">
+          <span class="filtro-label">Status</span>
+          <select class="filtro-select" id="filtro-status" onchange="renderLista()">
+            <option value="">Todos os status</option>
+            <option value="planejamento">Planejamento</option>
+            <option value="andamento">Em Andamento</option>
+            <option value="concluida">Finalizada</option>
+            <option value="pausada">Pausada</option>
+          </select>
+        </div>
+        <div class="filtro-group">
+          <span class="filtro-label">Responsável</span>
+          <select class="filtro-select" id="filtro-resp" onchange="renderLista()">
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <div class="filtro-group">
+          <span class="filtro-label">Fiscal</span>
+          <select class="filtro-select" id="filtro-fiscal" onchange="renderLista()">
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <div class="filtro-group">
+          <span class="filtro-label">Fornecedor</span>
+          <select class="filtro-select" id="filtro-forn" onchange="renderLista()">
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <div class="filtro-group">
+          <span class="filtro-label">Pendência</span>
+          <select class="filtro-select" id="filtro-pend" onchange="renderLista()">
+            <option value="">Todas</option>
+            <option value="assinar_termo">Aguardando assinatura do Termo de Recebimento</option>
+            <option value="aguard_avcb">Aguardando emissão do AVCB</option>
+            <option value="aguard_nf">Aguardando envio de Nota Fiscal pelo fornecedor</option>
+            <option value="aguard_relatorio">Aguardando envio de relatório pelo fornecedor</option>
+            <option value="aguard_pagamento">Aguardando pagamento da medição</option>
+            <option value="medicao_validar">Aguardando validação da medição pelo fiscal</option>
+            <option value="validar_termo">Aguardando validação do Termo de Recebimento</option>
+            <option value="analisar_aditivo">Analisar solicitação de aditivo</option>
+            <option value="elaborar_termo_rec">Elaborar Termo de Recebimento Definitivo</option>
+            <option value="medicao_elaborar">Medição em elaboração</option>
+            <option value="reuniao_abertura">Realizar reunião de abertura de obra</option>
+            <option value="outro">Outros</option>
+          </select>
+        </div>
+        <button class="btn-limpar" onclick="limparFiltros()">✕ Limpar</button>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap">
+          <input type="checkbox" id="mostrar-finalizadas" onchange="renderLista()" style="accent-color:var(--gold);width:15px;height:15px">
+          Mostrar finalizadas
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#EF4444;cursor:pointer;white-space:nowrap">
+          <input type="checkbox" id="filtro-sem-coment" onchange="renderLista()" style="accent-color:#EF4444;width:15px;height:15px">
+          Sem comentário
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#F59E0B;cursor:pointer;white-space:nowrap">
+          <input type="checkbox" id="filtro-sem-retorno" onchange="renderLista()" style="accent-color:#F59E0B;width:15px;height:15px">
+          Sem retorno semanal
+        </label>
+        <div style="display:flex;gap:8px;margin-left:auto">
+          <button class="btn btn-ghost" id="btn-relatorio-lista" onclick="gerarRelatorio()" style="border-color:var(--gold);color:var(--gold)">📊 Relatório</button>
+          <button class="btn btn-amber" id="btn-nova-obra" onclick="abrirModalNovaObra()" style="display:none">+ Nova Obra</button>
+        </div>
+      </div>
+
+      <!-- Resumo -->
+      <div class="resumo" id="resumo"></div>
+
+      <!-- Grid -->
+      <div class="grid" id="obras-grid"></div>
+    </div>
+
+    <!-- DETALHE -->
+    <div id="view-detalhe" style="display:none">
+      <div class="card" style="padding:28px;margin-bottom:24px" id="det-header"></div>
+      <div class="abas" id="det-abas"></div>
+      <div id="det-content"></div>
+    </div>
+  </main>
+</div>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <p style="font-family:'Playfair Display',serif;color:var(--gold)" id="loading-txt">Carregando...</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- MODAL OBRA -->
+<div class="modal-overlay" id="modal-obra">
+  <div class="modal-box">
+    <h3 style="font-size:22px;margin-bottom:22px" id="modal-obra-titulo">Nova Obra</h3>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div><label class="field-label">Nome / Agência *</label><input class="input" id="f-nome" placeholder="Ex: Agência Água Branca (PI)"></div>
+      <div><label class="field-label">Objeto</label><textarea class="input" id="f-objeto" placeholder="Descrição do serviço"></textarea></div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1"><label class="field-label">Fiscal</label><input class="input" id="f-fiscal" list="dl-fiscal" placeholder="Nome do fiscal" autocomplete="off"><datalist id="dl-fiscal"></datalist></div>
+        <div style="flex:1"><label class="field-label">Responsável</label><input class="input" id="f-resp" list="dl-resp" placeholder="Ex: CARINE" autocomplete="off"><datalist id="dl-resp"></datalist></div>
+      </div>
+      <div><label class="field-label">Fornecedor</label><input class="input" id="f-forn" placeholder="Empresa responsável"></div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1"><label class="field-label">Instrumento</label><input class="input" id="f-instr" placeholder="Ex: AF 2026/168"></div>
+        <div style="flex:1"><label class="field-label">ID no GED</label><input class="input" id="f-ged" placeholder="Ex: 669872859"></div>
+      </div>
+      <div><label class="field-label">Valor *</label><input class="input" id="f-valor" inputmode="decimal" placeholder="Ex: R$ 158.900,00" oninput="this.value=formatarMoedaInput(this.value)"></div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1"><label class="field-label">Início</label><input class="input" id="f-inicio" type="date"></div>
+        <div style="flex:1"><label class="field-label">Prazo (dias)</label><input class="input" id="f-prazo-dias" type="number" placeholder="Ex: 90"></div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1"><label class="field-label">Aditivo de Prazo (dias)</label><input class="input" id="f-aditivo-dias" type="number" placeholder="Ex: 30"></div>
+        <div style="flex:1"><label class="field-label">Aditivo de Valor</label><input class="input" id="f-aditivo-valor" inputmode="decimal" placeholder="Ex: R$ 10.000,00" oninput="this.value=formatarMoedaInput(this.value)"></div>
+      </div>
+      <div><label class="field-label">Link da Pasta (documentos)</label><input class="input" id="f-link" placeholder="https://drive.google.com/..."></div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div style="display:flex;align-items:center;gap:8px;flex:1">
+          <input type="checkbox" id="f-vistoria" style="width:18px;height:18px;accent-color:var(--green);cursor:pointer">
+          <label class="field-label" style="margin:0;cursor:pointer" for="f-vistoria">Vistoria do fiscal realizada</label>
+        </div>
+        <div style="flex:1"><label class="field-label">Data da Vistoria</label><input class="input" id="f-vistoria-data" type="date"></div>
+      </div>
+      <div><label class="field-label">Status</label>
+        <select class="input" id="f-status">
+          <option value="planejamento">Planejamento / P/ Iniciar</option>
+          <option value="andamento">Em Andamento</option>
+          <option value="pausada">Pausada</option>
+          <option value="processo_administrativo">Proc. Administrativo</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-obra')">Cancelar</button>
+      <button class="btn btn-dark" onclick="salvarObra()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AVISO -->
+<div class="modal-overlay" id="modal-aviso">
+  <div class="modal-box">
+    <h3 style="font-size:22px;margin-bottom:22px">🔔 Novo Aviso</h3>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div><label class="field-label">Descrição</label><textarea class="input" id="f-aviso"></textarea></div>
+      <div><label class="field-label">Tipo</label>
+        <select class="input" id="f-aviso-tipo">
+          <option value="info">ℹ️ Informação</option>
+          <option value="alerta">⚠️ Alerta</option>
+          <option value="urgente">🚨 Urgente</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-aviso')">Cancelar</button>
+      <button class="btn btn-blue" onclick="addAviso()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PENDENCIA -->
+<div class="modal-overlay" id="modal-pend">
+  <div class="modal-box">
+    <h3 style="font-size:22px;margin-bottom:22px">⚡ Nova Pendência</h3>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div><label class="field-label">Tipo *</label>
+        <select class="input" id="f-pend-tipo">
+          <option value="">Selecione o tipo...</option>
+          <option value="assinar_termo">Aguardando assinatura do Termo de Recebimento</option>
+          <option value="aguard_avcb">Aguardando emissão do AVCB</option>
+          <option value="aguard_nf">Aguardando envio de Nota Fiscal pelo fornecedor</option>
+          <option value="aguard_relatorio">Aguardando envio de relatório pelo fornecedor</option>
+          <option value="aguard_pagamento">Aguardando pagamento da medição</option>
+          <option value="medicao_validar">Aguardando validação da medição pelo fiscal</option>
+          <option value="validar_termo">Aguardando validação do Termo de Recebimento</option>
+          <option value="analisar_aditivo">Analisar solicitação de aditivo</option>
+          <option value="elaborar_termo_rec">Elaborar Termo de Recebimento Definitivo</option>
+          <option value="medicao_elaborar">Medição em elaboração</option>
+          <option value="reuniao_abertura">Realizar reunião de abertura de obra</option>
+          <option value="outro">Outros</option>
+        </select>
+      </div>
+      <div><label class="field-label">Descrição adicional (opcional)</label><textarea class="input" id="f-pend" placeholder="Detalhes adicionais..." style="min-height:70px"></textarea></div>
+      <div><label class="field-label">Prioridade</label>
+        <select class="input" id="f-pend-prio">
+          <option value="alta">🔴 Alta</option>
+          <option value="media">🟡 Média</option>
+          <option value="baixa">🟢 Baixa</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-pend')">Cancelar</button>
+      <button class="btn btn-amber" onclick="addPendencia()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EVENTO -->
+<div class="modal-overlay" id="modal-evento">
+  <div class="modal-box" style="max-width:560px">
+    <h3 style="font-size:20px;margin-bottom:16px">📅 Evento de Execução</h3>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <label class="field-label">Obra *</label>
+        <select class="input" id="f-ev-obra">
+          <option value="">Selecione a obra...</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Observação (opcional)</label>
+        <textarea class="input" id="f-ev-obs" placeholder="Detalhes do serviço..." style="min-height:70px"></textarea>
+      </div>
+      <div>
+        <label class="field-label">Períodos de execução *</label>
+        <div id="f-ev-periodos"></div>
+        <button class="btn btn-ghost" onclick="addPeriodo()" style="font-size:12px;margin-top:8px">+ Adicionar período</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-evento')">Cancelar</button>
+      <button class="btn btn-amber" onclick="salvarEvento()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETALHE EVENTO -->
+<div class="modal-overlay" id="modal-detalhe-evento">
+  <div class="modal-box" style="max-width:480px">
+    <h3 style="font-size:18px;margin-bottom:16px" id="det-ev-titulo"></h3>
+    <div id="det-ev-conteudo"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-detalhe-evento')">Fechar</button>
+      <button class="btn btn-ghost" id="btn-det-editar" style="display:none" onclick="editarEventoAtual()">✏️ Editar</button>
+      <button class="btn" id="btn-det-excluir" style="display:none;background:#EF4444;color:white;border:none" onclick="excluirEventoAtual()">🗑 Excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL FINALIZAÇÃO -->
+<div class="modal-overlay" id="modal-finalizar">
+  <div class="modal-box">
+    <h3 style="font-size:22px;margin-bottom:8px">✅ Finalizar Obra</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px">Informe o número do Termo de Recebimento no GED para concluir a finalização.</p>
+    <div>
+      <label class="field-label">ID do Termo de Recebimento no GED *</label>
+      <input class="input" id="f-termo-ged" placeholder="Ex: 731718591" type="text">
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-finalizar')">Cancelar</button>
+      <button class="btn" style="background:#10B981;color:white;border:none" onclick="confirmarFinalizacao()">✅ Confirmar Finalização</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL COMENTÁRIO QUINZENAL -->
+<div class="modal-overlay" id="modal-coment">
+  <div class="modal-box">
+    <h3 style="font-size:22px;margin-bottom:8px">💬 Comentário Quinzenal</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px" id="coment-quinzena-label"></p>
+    <textarea class="input" id="f-coment" placeholder="Descreva o andamento da obra nesta quinzena..." style="min-height:120px"></textarea>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-coment')">Cancelar</button>
+      <button class="btn btn-dark" onclick="salvarComentario()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ATUALIZACAO -->
+<div class="modal-overlay" id="modal-atu">
+  <div class="modal-box">
+    <h3 style="font-size:22px;margin-bottom:22px">📝 Registrar Atualização</h3>
+    <textarea class="input" id="f-atu" placeholder="O que aconteceu na obra?"></textarea>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-atu')">Cancelar</button>
+      <button class="btn btn-green" onclick="addAtualizacao()">Registrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL FORNECEDOR -->
+<div class="modal-overlay" id="modal-fornecedor">
+  <div class="modal-box">
+    <h3 style="font-size:22px;margin-bottom:22px" id="modal-forn-titulo">Novo Fornecedor</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="grid-column:1/-1">
+        <label class="form-label">Nome da empresa *</label>
+        <input class="input" id="ff-nome" placeholder="Razão social">
+      </div>
+      <div>
+        <label class="form-label">CNPJ</label>
+        <input class="input" id="ff-cnpj" placeholder="00.000.000/0000-00" inputmode="numeric" oninput="this.value=formatarCNPJ(this.value)">
+      </div>
+      <div>
+        <label class="form-label">Telefone</label>
+        <input class="input" id="ff-tel" placeholder="(00) 00000-0000" inputmode="tel">
+      </div>
+      <div style="grid-column:1/-1">
+        <label class="form-label">Endereço completo</label>
+        <input class="input" id="ff-end" placeholder="Rua, número, bairro, CEP, cidade, estado">
+      </div>
+      <div>
+        <label class="form-label">Nome do contato</label>
+        <input class="input" id="ff-contato" placeholder="Nome do responsável">
+      </div>
+      <div>
+        <label class="form-label">E-mail</label>
+        <input class="input" id="ff-email" type="email" placeholder="contato@empresa.com">
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-fornecedor')">Cancelar</button>
+      <button class="btn btn-dark" onclick="salvarFornecedor()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import {
+  uid, hoje, toInputDate, fmtDate, calcPrazoFinal, diasR, safeArr,
+  isAdmin as _isAdmin, isGestor as _isGestor, isTecnico as _isTecnico,
+  isLeitor as _isLeitor, podeEditar as _podeEditar, podeVerRelatorios as _podeVerRelatorios,
+  quinzenaAtual, quinzenaLabel, temComentarioQuinzena, temRetornoSemanal,
+  parseValorBR, formatarMoeda, formatarMoedaInput,
+} from './src/utils.js';
+import { criarApi } from './src/supabase-api.js';
+
+// ── NAVEGAÇÃO ──────────────────────────────────────────────────────────────
+function toggleMenu(){
+  const menu = document.getElementById('menu-lateral');
+  const overlay = document.getElementById('menu-overlay');
+  if(!menu||!overlay) return;
+  const aberto = menu.style.left === '0px';
+  menu.style.left = aberto ? '-240px' : '0px';
+  overlay.style.display = aberto ? 'none' : 'block';
+}
+
+function navegarPara(v, menuId){
+  if(menuId) setMenuAtivo(menuId);
+  toggleMenu();
+  setTimeout(()=>mostrarView(v), 300);
+}
+
+function navegarVisaoGeral(){
+  setMenuAtivo('visaogeral');
+  toggleMenu();
+  setTimeout(()=>{
+    document.getElementById('busca').value='';
+    document.getElementById('filtro-status').value='';
+    const r=document.getElementById('filtro-resp'); if(r) r.value='';
+    const f=document.getElementById('filtro-fiscal'); if(f) f.value='';
+    const p=document.getElementById('filtro-pend'); if(p) p.value='';
+    const fin=document.getElementById('mostrar-finalizadas'); if(fin) fin.checked=false;
+    const sc=document.getElementById('filtro-sem-coment'); if(sc) sc.checked=false;
+    const sr=document.getElementById('filtro-sem-retorno'); if(sr) sr.checked=false;
+    mostrarView('lista');
+  }, 300);
+}
+
+function setMenuAtivo(id){
+  ['visaogeral','calendario','avisos','relatorios','fornecedores'].forEach(mid=>{
+    const btn = document.getElementById('menu-'+mid);
+    if(btn) btn.classList.toggle('active', mid===id);
+  });
+}
+
+function mostrarView(v){
+  // Bloqueia os dois atalhos de relatório: a view normal ("relatorios") e o
+  // especial ("relatorio", singular) que pula direto para imprimirRelatorio().
+  if((v==="relatorios"||v==="relatorio") && !podeVerRelatorios()){
+    showToast("⚠️ Seu perfil não tem acesso a relatórios.", true);
+    return;
+  }
+  ["lista","detalhe","calendario","avisos","relatorios","fornecedores"].forEach(id=>{
+    const el = document.getElementById("view-"+id);
+    if(el) el.style.display="none";
+  });
+  if(v==="relatorio"){ imprimirRelatorio(); return; }
+  const el = document.getElementById("view-"+v);
+  if(el) el.style.display="";
+  if(v==="lista") renderLista();
+  if(v==="calendario") setTimeout(renderCalendario, 50);
+  if(v==="fornecedores") renderViewFornecedores();
+}
+
+function navegarComFiltro(status){
+  const menuMap = {planejamento:'planejamento',andamento:'andamento',pausada:'pausadas',concluida:'concluidas'};
+  setMenuAtivo(menuMap[status]);
+  toggleMenu();
+  const delay = window.innerWidth < 768 ? 300 : 0;
+  setTimeout(()=>{
+    const sel = document.getElementById('filtro-status');
+    if(sel) sel.value = status;
+    const fin = document.getElementById('mostrar-finalizadas');
+    if(fin) fin.checked = (status === 'concluida');
+    mostrarView('lista');
+  }, delay);
+}
+
+const api = criarApi({
+  url: "https://dqhiisjycwxrexcsuohq.supabase.co",
+  chave: "sb_publishable_E5oLn1jyWBc8meFMV_3CmQ_zNdiNC_q", // chave pública; o acesso é controlado no banco
+  armazenamento: sessionStorage,
+  chaveSessao: "diario_teste_tokens",
+});
+
+// Hash SHA-256 para senhas
+async function sha256(msg){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(msg));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+const STATUS_CFG = {
+  planejamento:           {label:"Planejamento",          color:"#F59E0B",bg:"#FEF3C7"},
+  andamento:              {label:"Em Andamento",          color:"#3B82F6",bg:"#DBEAFE"},
+  concluida:              {label:"Finalizada",            color:"#10B981",bg:"#D1FAE5"},
+  pausada:                {label:"Pausada",               color:"#EF4444",bg:"#FEE2E2"},
+  processo_administrativo:{label:"Proc. Administrativo", color:"#7C3AED",bg:"#EDE9FE"},
+};
+const PRIO_CFG = {
+  alta: {label:"Alta", color:"#EF4444"},
+  media:{label:"Média",color:"#F59E0B"},
+  baixa:{label:"Baixa",color:"#10B981"},
+};
+const AVISO_CFG = {
+  info:   {icon:"ℹ️",color:"#3B82F6"},
+  alerta: {icon:"⚠️",color:"#F59E0B"},
+  urgente:{icon:"🚨",color:"#EF4444"},
+};
+
+let obras = [];
+let obraAtiva = null;
+let abaAtiva = "geral";
+let debTimer = null;
+let editandoId = null;
+let usuarioAtual = null; // {nome, perfil}
+let avisos = [];
+let fornecedores = [];
+let editandoFornecedorId = null;
+// true quando as obras em tela vieram do cache local (servidor indisponível).
+// Enquanto true, gravações são bloqueadas para não sobrescrever dados mais novos.
+let dadosDeCache = false;
+
+// ── UTILS ──────────────────────────────────────────────────────────────
+// uid, hoje, toInputDate, fmtDate, calcPrazoFinal, diasR, safeArr,
+// quinzenaAtual, quinzenaLabel, temComentarioQuinzena, temRetornoSemanal
+// são importados de src/utils.js no topo deste script.
+
+function getObra(){ return obras.find(o=>o.id===obraAtiva); }
+// Wrappers para manter a assinatura sem argumentos usada no restante do código
+function isAdmin()    { return _isAdmin(usuarioAtual); }
+function isGestor()   { return _isGestor(usuarioAtual); }
+function isTecnico()  { return _isTecnico(usuarioAtual); }
+function isLeitor()   { return _isLeitor(usuarioAtual); }
+
+let obraParaFinalizar = null;
+
+function finalizarObra(id){
+  if(!isAdmin()){alert("Apenas ADM pode finalizar obras.");return;}
+  obraParaFinalizar = id;
+  document.getElementById("f-termo-ged").value = "";
+  abrirModal("modal-finalizar");
+}
+
+function confirmarFinalizacao(){
+  const termoGed = document.getElementById("f-termo-ged").value.trim();
+  if(!termoGed){
+    alert("⚠️ Informe o número do Termo de Recebimento no GED para finalizar.");
+    return;
+  }
+  const hoje = new Date().toISOString().slice(0,10);
+  obras = obras.map(o => o.id!==obraParaFinalizar ? o : {
+    ...o,
+    status:'concluida',
+    progresso:100,
+    dataFinalizacao:hoje,
+    statusOriginal:'FINALIZADA',
+    idTermoRecebimento:termoGed
+  });
+  debSalvar(obraParaFinalizar);
+  fecharModal("modal-finalizar");
+  obraParaFinalizar = null;
+  renderHeader();
+  renderAbas();
+  showToast("✅ Obra finalizada! Termo GED: "+termoGed);
+}
+function podeEditar() { return _podeEditar(usuarioAtual); }
+function podeVerRelatorios() { return _podeVerRelatorios(usuarioAtual); }
+
+// ── LOADING / TOAST ────────────────────────────────────────────────────
+function showLoading(txt="Carregando..."){
+  document.getElementById("loading-txt").textContent=txt;
+  document.getElementById("loading").classList.add("show");
+}
+function hideLoading(){ document.getElementById("loading").classList.remove("show"); }
+let toastT;
+function showToast(msg,erro=false){
+  const el=document.getElementById("toast");
+  el.textContent=msg; el.className="toast show"+(erro?" erro":"");
+  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),3000);
+}
+
+// ── CACHE LOCAL / SESSÃO ───────────────────────────────────────────────
+const CACHE_KEY  = 'diario_teste_cache';
+const SESSAO_KEY = 'diario_teste_sessao';
+
+function salvarCache(lista){
+  try{ localStorage.setItem(CACHE_KEY, JSON.stringify({obras:lista, ts:new Date().toISOString()})); }catch(e){}
+}
+function lerCache(){
+  try{
+    const c = JSON.parse(localStorage.getItem(CACHE_KEY));
+    return (c && Array.isArray(c.obras)) ? c : null;
+  }catch(e){ return null; }
+}
+function limparCache(){
+  try{ localStorage.removeItem(CACHE_KEY); }catch(e){}
+}
+
+function mostrarBannerCache(ts){
+  const el=document.getElementById('banner-offline');
+  if(!el) return;
+  const quando = ts ? new Date(ts).toLocaleString('pt-BR') : 'data desconhecida';
+  const txt=document.getElementById('banner-offline-txt');
+  if(txt) txt.textContent=`Sem conexão com o servidor. Exibindo dados salvos em ${quando}. Edições estão bloqueadas.`;
+  el.style.display='flex';
+}
+function esconderBannerCache(){
+  const el=document.getElementById('banner-offline');
+  if(el) el.style.display='none';
+}
+
+// Bloqueia gravações enquanto a tela exibe dados de cache (possivelmente desatualizados).
+function bloqueadoPorCache(){
+  if(dadosDeCache){
+    showToast("⚠️ Sem conexão. Recarregue antes de editar.", true);
+    return true;
+  }
+  return false;
+}
+
+// Esconder botão é cosmético: todos os mutadores estão expostos em `window`.
+// Esta guarda vai nos pontos onde os dados de fato são gravados.
+function bloqueadoPorPermissao(){
+  if(!podeEditar()){
+    showToast("⚠️ Seu perfil é somente leitura.", true);
+    return true;
+  }
+  return false;
+}
+
+// ── API JSONP ──────────────────────────────────────────────────────────
+const chamarAPIUma = (params) => api.chamar(params);
+
+// Falhas do Apps Script são transitórias: insistir com backoff resolve a maioria.
+// `onTentativa(n, total)` recebe o número da próxima tentativa, para dar feedback
+// ao usuário em vez de deixá-lo achar que travou e atualizar a página na mão.
+async function chamarAPI(params, tentativas=3, onTentativa=null, orcamentoMs=45000){
+  const inicio=Date.now();
+  let ultimoErro;
+  for(let i=0;i<tentativas;i++){
+    try{
+      return await chamarAPIUma(params);
+    } catch(e){
+      ultimoErro=e;
+      if(i===tentativas-1) break;
+      // Orçamento de tempo. Falha rápida (rede recusa na hora) gasta quase nada,
+      // então as tentativas todas acontecem — é o caso transitório, que insistir
+      // resolve. Já quando a conexão fica pendurada até cair (~30s cada), duas
+      // tentativas estouram o orçamento e paramos: insistir mais só deixaria o
+      // usuário travado minutos a fio sem chance real de sucesso.
+      if(Date.now()-inicio >= orcamentoMs) break;
+      // Jitter evita que a equipe inteira repita em sincronia no mesmo deployment.
+      const espera = Math.min(1000*Math.pow(2,i), 8000) + Math.random()*500;
+      if(onTentativa) onTentativa(i+2, tentativas);
+      await new Promise(r=>setTimeout(r,espera));
+    }
+  }
+  throw ultimoErro;
+}
+
+// ── LOGIN ──────────────────────────────────────────────────────────────
+async function fazerLogin(){
+  const nome=document.getElementById("login-user").value.trim();
+  const senha=document.getElementById("login-pass").value.trim();
+  if(!nome||!senha){mostrarErroLogin("Preencha matrícula e senha.");return;}
+  showLoading("Verificando...");
+  let autenticou=false;
+  try{
+    const r=await chamarAPI({action:"login",matricula:nome,senha}, 2,
+      (n,t)=>showLoading(`Servidor instável — tentando novamente (${n}/${t})...`));
+    if(r&&r.success){
+      aplicarSessao({nome:r.nome, perfil:r.perfil});
+      try{ sessionStorage.setItem(SESSAO_KEY, JSON.stringify(usuarioAtual)); }catch(e){}
+      autenticou=true;
+    } else {
+      mostrarErroLogin(r&&r.error?r.error:"Usuário ou senha incorretos.");
+    }
+  }catch(e){
+    mostrarErroLogin("Não foi possível falar com o servidor. Costuma ser temporário — tente de novo em alguns instantes.");
+  }finally{
+    hideLoading();
+  }
+  // Fora do try: carregar() trata os próprios erros (banner + cache). Estando
+  // aqui dentro, uma falha de CARREGAMENTO era reportada como erro de LOGIN,
+  // escrita num #login-error que aplicarSessao() já tinha escondido.
+  if(autenticou){ exigirNovaSenha(); await carregar(); }
+}
+function exigirNovaSenha(){
+  if(api.precisaTrocarSenha()) abrirModal('modal-senha');
+}
+async function salvarNovaSenha(){
+  const nova=document.getElementById('senha-nova').value;
+  const erro=document.getElementById('senha-error');
+  const mostrar=m=>{erro.textContent=m;erro.style.display='block';};
+  if(nova.length<8) return mostrar('Use pelo menos 8 caracteres.');
+  if(nova!==document.getElementById('senha-repete').value) return mostrar('As senhas não são iguais.');
+  try{
+    await api.trocarSenha(nova);
+    fecharModal('modal-senha');
+    showToast('✅ Senha alterada!');
+  }catch(e){ mostrar('Não foi possível alterar: '+e.message); }
+}
+// Coloca o app na tela para um usuário autenticado. Usado tanto pelo login
+// quanto pela restauração de sessão após um refresh.
+function aplicarSessao(u){
+  usuarioAtual={nome:u.nome, perfil:u.perfil};
+  document.getElementById("login-screen").style.display="none";
+  document.getElementById("app").style.display="block";
+  document.getElementById("user-nome-header").textContent="Olá, "+u.nome;
+  document.getElementById("user-perfil-header").textContent=u.perfil;
+  const avatarEl=document.getElementById('menu-user-avatar');
+  if(avatarEl) avatarEl.textContent=(u.nome||'?')[0].toUpperCase();
+  const nameEl=document.getElementById('menu-user-name-sidebar');
+  if(nameEl) nameEl.textContent=u.nome;
+  const roleEl=document.getElementById('menu-user-role-sidebar');
+  if(roleEl) roleEl.textContent=u.perfil;
+  aplicarPermissoesUI();
+  setMenuAtivo('visaogeral');
+}
+
+// Botões que vivem no HTML estático e não passam por render condicional.
+// Rodar aqui (login e restauração de sessão) garante um único ponto de decisão.
+function aplicarPermissoesUI(){
+  const mostrar = podeEditar() ? '' : 'none';
+  ['btn-nova-obra','btn-novo-evento'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.style.display=mostrar;
+  });
+
+  // Eixo separado do de edição: GESTOR não edita mas mantém acesso a
+  // relatórios, só LEITOR perde esse acesso.
+  const mostrarRel = podeVerRelatorios() ? '' : 'none';
+  ['menu-relatorios','btn-relatorio-lista'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.style.display=mostrarRel;
+  });
+}
+
+function mostrarErroLogin(msg){
+  const el=document.getElementById("login-error");
+  el.textContent=msg; el.style.display="block";
+}
+function logout(){
+  usuarioAtual=null; obras=[]; dadosDeCache=false;
+  api.sair(); avisos=[]; fornecedores=[];
+  fecharModal('modal-senha');
+  try{ sessionStorage.removeItem(SESSAO_KEY); }catch(e){}
+  limparCache();
+  esconderBannerCache();
+  document.getElementById("app").style.display="none";
+  document.getElementById("login-screen").style.display="flex";
+  document.getElementById("login-user").value="";
+  document.getElementById("login-pass").value="";
+  document.getElementById("login-error").style.display="none";
+}
+
+// ── CARREGAR ───────────────────────────────────────────────────────────
+// Aplica o fallback de cache quando o servidor não respondeu ou devolveu algo inválido.
+// Nunca zera `obras` silenciosamente: ou mostra o último snapshot conhecido, ou avisa o erro.
+function usarCacheOuVazio(motivo){
+  const cache=lerCache();
+  if(cache){
+    obras=cache.obras;
+    dadosDeCache=true;
+    mostrarBannerCache(cache.ts);
+    showToast("⚠️ Sem conexão. Exibindo dados salvos.", true);
+  } else {
+    obras=[];
+    dadosDeCache=false;
+    esconderBannerCache();
+    showToast("⚠️ Erro ao carregar: "+motivo, true);
+  }
+}
+
+async function carregar(){
+  showLoading("Carregando obras...");
+  try{
+    const r=await chamarAPI({action:"load"}, 4,
+      (n,t)=>showLoading(`Servidor instável — tentando novamente (${n}/${t})...`));
+    if(r&&r.obras&&r.obras.length>0){
+      obras=r.obras.map(o=>({
+        id:Number(o.id)||o.id,
+        nome:String(o.nome||""),
+        objeto:String(o.objeto||""),
+        fiscal:String(o.fiscal||""),
+        fornecedor:String(o.fornecedor||""),
+        valor:parseValorBR(o.valor),
+        instrumento:String(o.instrumento||""),
+        idGed:String(o.idGed||""),
+        inicio:toInputDate(o.inicio),
+        prazoDias:String(o.prazoDias||""),
+        prazo:toInputDate(o.prazo),
+        status:String(o.status||"andamento"),
+        statusOriginal:String(o.statusOriginal||""),
+        progresso:Number(o.progresso)||0,
+        versao:Number(o.versao)||0,
+        dataFinalizacao:String(o.dataFinalizacao||''),
+        idTermoRecebimento:String(o.idTermoRecebimento||''),
+        eventos:safeArr(o.eventos),
+        responsavel:String(o.responsavel||""),
+        avisos:safeArr(o.avisos),
+        pendencias:safeArr(o.pendencias),
+        atualizacoes:safeArr(o.atualizacoes),
+        comentariosQuinzenais:safeArr(o.comentariosQuinzenais),
+        aditivoDias:String(o.aditivoDias||''),
+        aditivoValor:parseValorBR(o.aditivoValor),
+        linkPasta:String(o.linkPasta||''),
+        vistoriaRealizada:Boolean(o.vistoriaRealizada)||false,
+        vistoriaData:String(o.vistoriaData||''),
+      }));
+      dadosDeCache=false;
+      esconderBannerCache();
+      salvarCache(obras);
+      popularFiltros();
+      showToast("✅ "+obras.length+" obras carregadas!");
+    } else if(r && Array.isArray(r.obras)){
+      // Resposta válida, porém sem nenhuma obra cadastrada — estado legítimo.
+      obras=[];
+      dadosDeCache=false;
+      esconderBannerCache();
+      salvarCache(obras);
+      popularFiltros();
+    } else {
+      // Resposta ausente ou malformada (ex.: página de erro do Google) — trata como falha.
+      usarCacheOuVazio((r && r.error) || "resposta inválida do servidor");
+    }
+  }catch(e){
+    usarCacheOuVazio(e.message);
+  }finally{
+    hideLoading();
+    renderLista();
+    loadAvisos().then(()=>mostrarPopupAvisos());
+    loadFornecedores();
+  }
+}
+
+// ── SALVAR / DELETAR ───────────────────────────────────────────────────
+async function salvarUma(id, _force=false){
+  if(bloqueadoPorPermissao()||bloqueadoPorCache()) return;
+  const o=obras.find(x=>x.id===id); if(!o) return;
+  try{
+    // Saves: 1 attempt only to avoid double-write on slow network
+    const r = await chamarAPI({action:"saveOne", obra:o}, 1);
+    if(r && r.conflito){
+      if(!_force){
+        // Outra pessoa salvou antes: atualiza versão local e tenta salvar novamente (uma vez)
+        obras = obras.map(x=>x.id===id ? {...x, versao:r.versaoAtual} : x);
+        showToast("🔄 Conflito resolvido, re-salvando...");
+        await salvarUma(id, true);
+      } else {
+        showToast("⚠️ Não foi possível salvar. Recarregue a página.", true);
+      }
+    } else if(r && r.success){
+      obras = obras.map(x => x.id===id ? {...x, versao:(x.versao||0)+1, prazo:r.prazo||x.prazo} : x);
+      showToast("✅ Salvo!");
+    } else {
+      showToast("⚠️ Erro ao salvar: "+(r&&r.error||"resposta inválida"), true);
+    }
+  }
+  catch(e){ showToast("⚠️ Erro ao salvar. Verifique sua conexão.",true); }
+}
+function debSalvar(id){ clearTimeout(debTimer); debTimer=setTimeout(()=>salvarUma(id),1000); }
+
+async function apagarObra(id){
+  if(!isAdmin()){showToast("⚠️ Sem permissão para apagar.",true);return;}
+  if(bloqueadoPorPermissao()||bloqueadoPorCache()) return;
+  if(!confirm("Apagar esta obra permanentemente?")) return;
+  showLoading("Apagando...");
+  try{
+    const r=await chamarAPI({action:"deleteObra",id:String(id)}, 1);
+    if(!r.success) throw new Error(r.error);
+    obras=obras.filter(o=>o.id!==id);
+    showToast("✅ Obra apagada!");
+    irLista();
+  }catch(e){
+    showToast("⚠️ Erro ao apagar.",true);
+  }finally{
+    hideLoading();
+  }
+}
+
+// ── FILTROS ────────────────────────────────────────────────────────────
+function popularFiltros(){
+  const resps=[...new Set(obras.map(o=>o.responsavel).filter(Boolean))].sort();
+  const fiscais=[...new Set(obras.map(o=>o.fiscal).filter(Boolean))].sort();
+  const forns=[...new Set(obras.map(o=>o.fornecedor).filter(Boolean))].sort();
+  const fResp=document.getElementById("filtro-resp");
+  const fFisc=document.getElementById("filtro-fiscal");
+  const fForn=document.getElementById("filtro-forn");
+  fResp.innerHTML='<option value="">Todos</option>'+resps.map(r=>`<option value="${r}">${r}</option>`).join('');
+  fFisc.innerHTML='<option value="">Todos</option>'+fiscais.map(f=>`<option value="${f}">${f.split(' ').slice(0,2).join(' ')}</option>`).join('');
+  if(fForn) fForn.innerHTML='<option value="">Todos</option>'+forns.map(f=>`<option value="${f}">${f}</option>`).join('');
+  // Técnico sempre vê só suas próprias obras — reaplica após reconstruir as opções
+  if(isTecnico()&&usuarioAtual){
+    const nome=usuarioAtual.nome;
+    const match=Array.from(fResp.options).find(o=>o.value.toLowerCase()===nome.toLowerCase());
+    if(match){ fResp.value=match.value; }
+    else { fResp.add(new Option(nome,nome)); fResp.value=nome; }
+  }
+  fResp.disabled=false;
+  fResp.title='';
+}
+function limparFiltros(){
+  document.getElementById("busca").value="";
+  document.getElementById("filtro-status").value="";
+  document.getElementById("filtro-resp").value="";
+  document.getElementById("filtro-fiscal").value="";
+  const ff=document.getElementById("filtro-forn"); if(ff) ff.value="";
+  document.getElementById("filtro-pend").value="";
+  if(document.getElementById("filtro-sem-retorno")) document.getElementById("filtro-sem-retorno").checked=false;
+  renderLista();
+}
+
+// ── NAVEGAÇÃO ──────────────────────────────────────────────────────────
+function irLista(){
+  obraAtiva=null; abaAtiva="geral";
+  document.getElementById("view-lista").style.display="";
+  document.getElementById("view-detalhe").style.display="none";
+  renderLista();
+}
+function irDetalhe(id){
+  obraAtiva=id; abaAtiva="geral";
+  document.getElementById("view-lista").style.display="none";
+  document.getElementById("view-detalhe").style.display="";
+  renderDetalhe();
+}
+
+// ── LISTA ──────────────────────────────────────────────────────────────
+function renderLista(){
+  const q=document.getElementById("busca").value.toLowerCase();
+  const fStatus=document.getElementById("filtro-status").value;
+  const fResp=document.getElementById("filtro-resp").value;
+  const fFisc=document.getElementById("filtro-fiscal").value;
+  const fForn=document.getElementById("filtro-forn")?.value||'';
+
+  const mostrarFin = document.getElementById("mostrar-finalizadas").checked;
+  const filtroSemComent = document.getElementById("filtro-sem-coment").checked;
+  const filtroSemRetorno = document.getElementById("filtro-sem-retorno") ? document.getElementById("filtro-sem-retorno").checked : false;
+  const fPend = document.getElementById("filtro-pend").value;
+  // Ordenar por ID decrescente (mais novas primeiro)
+  const obrasOrdenadas = [...obras].sort((a,b)=>{
+    const idA = typeof a.id === 'number' ? a.id : parseInt(a.id)||0;
+    const idB = typeof b.id === 'number' ? b.id : parseInt(b.id)||0;
+    return idB - idA;
+  });
+  const fil=obrasOrdenadas.filter(o=>{
+    if(!mostrarFin && o.status==='concluida') return false;
+    if(q && !o.nome.toLowerCase().includes(q) && !String(o.instrumento||'').toLowerCase().includes(q)) return false;
+    if(fStatus && o.status!==fStatus) return false;
+    if(fResp && (o.responsavel||'').toLowerCase()!==fResp.toLowerCase()) return false;
+    if(fFisc && o.fiscal!==fFisc) return false;
+    if(fForn && (o.fornecedor||'').toLowerCase()!==fForn.toLowerCase()) return false;
+    if(filtroSemComent && temComentarioQuinzena(o)) return false;
+    if(filtroSemRetorno && temRetornoSemanal(o)) return false;
+    if(fPend){
+      const pends = safeArr(o.pendencias).filter(p=>!p.concluida);
+      if(!pends.some(p=>p.tipo===fPend || (!p.tipo && fPend==='outro'))) return false;
+    }
+    return true;
+  });
+
+  // Resumo
+  const total=fil.length;
+  const porStatus={planejamento:0,andamento:0,concluida:0,pausada:0};
+  fil.forEach(o=>{ if(porStatus[o.status]!==undefined) porStatus[o.status]++; });
+  document.getElementById("resumo").innerHTML=`
+    <div class="resumo-item"><span class="resumo-num">${total}</span> obra${total!==1?"s":""} encontrada${total!==1?"s":""}</div>
+    ${Object.entries(porStatus).map(([k,v])=>v>0?`<div class="resumo-item"><span style="color:${STATUS_CFG[k].color};font-size:16px">●</span><span class="resumo-num" style="font-size:16px">${v}</span> ${STATUS_CFG[k].label}</div>`:'').join('')}
+  `;
+
+  const grid=document.getElementById("obras-grid");
+  if(!fil.length){
+    grid.innerHTML=`<div class="empty" style="grid-column:1/-1;text-align:center;padding:60px">${obras.length?"Nenhuma obra encontrada com esses filtros.":"Nenhuma obra cadastrada."}</div>`;
+    return;
+  }
+
+  grid.innerHTML=fil.map(o=>{
+    const cfg=STATUS_CFG[o.status]||STATUS_CFG.andamento;
+    const dr=diasR(o.prazo);
+    const pa=safeArr(o.pendencias).filter(p=>!p.concluida).length;
+    const av=safeArr(o.avisos).length;
+    const chips=[
+      dr!==null?`<span class="chip" style="background:${dr<0?"#FEE2E2":dr<30?"#FEF3C7":"#F5F0E8"};color:${dr<0?"#EF4444":dr<30?"#F59E0B":"#78716C"}">⏰ ${dr}d</span>`:"",
+      pa>0?`<span class="chip" style="background:#FEF3C7;color:#92400E">⚡ ${pa} pend.</span>`:"",
+      av>0?`<span class="chip" style="background:#DBEAFE;color:#3B82F6">🔔 ${av} aviso${av>1?"s":""}</span>`:"",
+    ].filter(Boolean).join("");
+    return `<div class="card obra-card" onclick="irDetalhe(${o.id})">
+      <div class="stripe" style="background:${cfg.color}"></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+        <h3 style="font-size:16px;line-height:1.2;flex:1;padding-right:8px">${o.nome}</h3>
+        <span class="badge" style="background:${cfg.bg};color:${cfg.color};flex-shrink:0">${cfg.label}</span>
+      </div>
+      ${o.instrumento?`<p style="font-size:11px;color:#92400E;font-weight:700;margin-bottom:4px">📄 ${o.instrumento}</p>`:""}
+      ${o.objeto?`<p style="font-size:12px;color:#555;margin-bottom:5px;line-height:1.4">${o.objeto.length>80?o.objeto.slice(0,80)+"...":o.objeto}</p>`:""}
+      <p style="font-size:11px;color:#78716C;margin-bottom:10px">${o.fornecedor||""}</p>
+      <div class="progress-bar" style="margin-bottom:5px"><div class="progress-fill" style="width:${o.progresso}%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#78716C;margin-bottom:10px">
+        <span>${o.progresso}%</span><span>Prazo: ${fmtDate(o.prazo)}</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">${chips}</div>
+    </div>`;
+  }).join("");
+}
+
+// ── DETALHE ────────────────────────────────────────────────────────────
+function renderDetalhe(){ renderHeader(); renderAbas(); renderConteudo(); }
+
+function renderHeader(){
+  const o=getObra(); if(!o) return;
+  const dr=diasR(o.prazo);
+  const opts=Object.entries(STATUS_CFG).filter(([k])=>k!=='concluida').map(([k,v])=>`<option value="${k}" ${o.status===k?"selected":""}>${v.label}</option>`).join("");
+  const btnApagar=isAdmin()?`<button class="btn btn-red" style="font-size:12px" onclick="apagarObra(${o.id})">🗑️ Apagar</button>`:"";
+  document.getElementById("det-header").innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+      <div>
+        <button class="btn btn-ghost" style="font-size:12px;margin-bottom:8px" onclick="irLista()">← Voltar</button>
+        <h2 style="font-size:24px;font-weight:900;margin-bottom:4px">${o.nome}</h2>
+        ${o.objeto?`<p style="color:#444;font-size:14px;margin-bottom:4px">${o.objeto}</p>`:""}
+        <p style="color:#78716C;font-size:13px">👷 ${o.fiscal||"—"} &nbsp;|&nbsp; 🏢 ${o.fornecedor||"—"}</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        ${podeEditar()?btnApagar:''}
+        ${isAdmin() && o.status!=='concluida'?`<button class="btn" style="font-size:12px;background:#10B981;color:white;border:none" onclick="finalizarObra(${o.id})">✅ Finalizar</button>`:''}
+        ${podeEditar()?`<button class="btn btn-ghost" style="font-size:12px" onclick="editarObra(${o.id})">✏️ Editar</button>`:''}
+        ${podeEditar()?`<select class="input" style="width:auto;font-size:13px;padding:6px 28px 6px 10px" onchange="mudarStatus(this.value)">${opts}</select>`:`<span class="badge" style="background:${STATUS_CFG[o.status]?.bg||'#F5F0E8'};color:${STATUS_CFG[o.status]?.color||'#78716C'};padding:6px 14px">${STATUS_CFG[o.status]?.label||o.status}</span>`}
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      ${o.instrumento?`<span style="background:#F5F0E8;padding:4px 12px;border-radius:6px;font-size:12px">📄 ${o.instrumento}</span>`:""}
+      ${o.idGed?`<span style="background:#EDE9FE;color:#5B21B6;padding:4px 12px;border-radius:6px;font-size:12px">🗂️ GED: ${o.idGed}</span>`:`<span style="background:#F3F4F6;color:#9CA3AF;padding:4px 12px;border-radius:6px;font-size:12px;cursor:pointer" onclick="editarObra(${o.id})">🗂️ Sem GED</span>`}
+      ${o.valor?`<span style="background:#D1FAE5;color:#065F46;padding:4px 12px;border-radius:6px;font-size:12px;font-weight:700">💰 ${formatarMoeda(o.valor)}${o.aditivoValor?` <span style="color:#10B981">(+${formatarMoeda(o.aditivoValor)})</span>`:''}</span>`:""}
+      ${o.linkPasta?`<a href="${o.linkPasta}" target="_blank" rel="noopener" style="background:#DBEAFE;color:#1D4ED8;padding:4px 12px;border-radius:6px;font-size:12px;text-decoration:none">📁 Pasta da Obra</a>`:""}
+  ${o.vistoriaRealizada?`<span style="background:#D1FAE5;color:#065F46;padding:4px 12px;border-radius:6px;font-size:12px">🔍 Vistoria realizada${o.vistoriaData?' em '+fmtDate(o.vistoriaData):''}</span>`:`<span style="background:#FEE2E2;color:#EF4444;padding:4px 12px;border-radius:6px;font-size:12px">🔍 Vistoria pendente</span>`}
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:#78716C;margin-bottom:5px"><span>Progresso</span><span style="font-weight:700;color:var(--gold)" id="pct">${o.progresso}%</span></div>
+      <div class="progress-bar" style="height:10px"><div class="progress-fill" id="pfill" style="width:${o.progresso}%"></div></div>
+      ${podeEditar()?`<input type="range" min="0" max="100" value="${o.progresso}" oninput="mudarProg(this.value)">`:''}
+    </div>
+    <div class="meta-boxes">
+      <div class="meta-box"><div class="meta-label">Início</div><div class="meta-value">${fmtDate(o.inicio)}</div></div>
+      <div class="meta-box"><div class="meta-label">Prazo Final</div><div class="meta-value">${fmtDate(o.prazo)}${o.aditivoDias?`<span style="font-size:11px;color:#3B82F6;display:block;margin-top:2px">inclui ${o.aditivoDias} dias de aditivo</span>`:""}</div></div>
+      ${dr!==null?`<div class="meta-box" style="background:${dr<0?"#FEE2E2":dr<30?"#FEF3C7":"#F5F0E8"}"><div class="meta-label">Dias Restantes</div><div class="meta-value" style="color:${dr<0?"#EF4444":dr<30?"#F59E0B":"inherit"}">${dr}</div></div>`:""}
+      ${o.responsavel?`<div class="meta-box"><div class="meta-label">Responsável</div><div class="meta-value">${o.responsavel}</div></div>`:""}
+    </div>`;
+}
+
+function renderAbas(){
+  const o=getObra(); if(!o) return;
+  const pa=safeArr(o.pendencias).filter(p=>!p.concluida).length;
+  const av=safeArr(o.avisos).length;
+  const semComent = !temComentarioQuinzena(o);
+  const evs = safeArr(o.eventos).length;
+  const tabs=[
+    {id:"geral",label:"📋 Geral"},
+    {id:"comentarios",label:`💬 Quinzenal${semComent?' ⚠️':''}`},
+    {id:"avisos",label:`🔔 Avisos${av?" ("+av+")":""}`},
+    {id:"pendencias",label:`⚡ Pendências${pa?" ("+pa+")":""}`},
+    ...(!isGestor()?[{id:"atualizacoes",label:"📝 Atualizações"}]:[]),
+    {id:"execucao",label:`📅 Execução${evs?" ("+evs+")":""}`},
+  ];
+  document.getElementById("det-abas").innerHTML=tabs.map(t=>`<button class="aba ${abaAtiva===t.id?"active":""}" onclick="trocarAba('${t.id}')">${t.label}</button>`).join("");
+}
+
+function trocarAba(id){ abaAtiva=id; renderAbas(); renderConteudo(); }
+
+function renderConteudo(){
+  const o=getObra(); if(!o) return;
+  const el=document.getElementById("det-content");
+  if(abaAtiva==="geral") el.innerHTML=tabGeral(o);
+  else if(abaAtiva==="comentarios") el.innerHTML=tabComentarios(o);
+  else if(abaAtiva==="avisos") el.innerHTML=tabAvisos(o);
+  else if(abaAtiva==="pendencias") el.innerHTML=tabPendencias(o);
+  else if(abaAtiva==="execucao") el.innerHTML=tabExecucao(o);
+  else el.innerHTML=tabAtualizacoes(o);
+}
+
+function tabGeral(o){
+  const av=safeArr(o.avisos).slice(0,3);
+  const pa=safeArr(o.pendencias).filter(p=>!p.concluida).slice(0,5);
+  const at=safeArr(o.atualizacoes).slice(0,3);
+  const cs=safeArr(o.comentariosQuinzenais);
+  const ultimoComent=cs.length?[...cs].sort((a,b)=>b.data.localeCompare(a.data))[0]:null;
+  return `<div style="display:flex;flex-direction:column;gap:16px">
+    <div class="geral-grid">
+      <div class="card" style="padding:20px">
+        <h4 style="font-size:16px;margin-bottom:14px">🔔 Últimos Avisos</h4>
+        ${!av.length?'<p class="empty">Sem avisos.</p>':av.map(a=>{const t=AVISO_CFG[a.tipo]||AVISO_CFG.info;return`<div style="background:#DBEAFE;border-radius:8px;padding:12px;margin-bottom:8px;border-left:3px solid ${t.color}"><p style="font-size:14px">${t.icon} ${a.texto}</p><p style="color:#78716C;font-size:11px;margin-top:4px">${fmtDate(a.data)}</p></div>`;}).join("")}
+      </div>
+      <div class="card" style="padding:20px">
+        <h4 style="font-size:16px;margin-bottom:14px">⚡ Pendências Abertas</h4>
+        ${!pa.length?'<p class="empty">Sem pendências abertas.</p>':pa.map(p=>{const pc=PRIO_CFG[p.prioridade]||PRIO_CFG.media;return`<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px"><span style="color:${pc.color}">●</span><span style="flex:1">${p.texto}</span><span class="badge" style="background:#F5F0E8;color:${pc.color}">${pc.label}</span></div>`;}).join("")}
+      </div>
+    </div>
+    <div class="geral-grid">
+      <div class="card" style="padding:20px">
+        <h4 style="font-size:16px;margin-bottom:14px">📝 Últimas Atualizações</h4>
+        ${!at.length?'<p class="empty">Sem atualizações.</p>':at.map(a=>`<div style="border-left:3px solid var(--border2);padding:10px 12px;margin-bottom:8px;border-radius:0 6px 6px 0"><p style="font-size:13px;line-height:1.5">${a.texto}</p><p style="color:#78716C;font-size:11px;margin-top:4px">${fmtDate(a.data)}</p></div>`).join("")}
+      </div>
+      <div class="card" style="padding:20px">
+        <h4 style="font-size:16px;margin-bottom:14px">💬 Último Comentário Quinzenal</h4>
+        ${!ultimoComent?'<p class="empty">Sem comentários.</p>':`<div style="border-left:3px solid var(--gold);padding:10px 12px;border-radius:0 6px 6px 0"><p style="font-size:11px;font-weight:700;color:var(--gold);margin-bottom:6px">${quinzenaLabel(ultimoComent.data)}</p><p style="font-size:13px;line-height:1.6">${ultimoComent.texto}</p></div>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+function tabAvisos(o){
+  const av=safeArr(o.avisos);
+  return `<div>${podeEditar()?`<button class="btn btn-blue" style="margin-bottom:20px" onclick="abrirModal('modal-aviso')">+ Adicionar Aviso</button>`:''}
+    ${!av.length?'<p class="empty">Nenhum aviso.</p>':av.map(a=>{const t=AVISO_CFG[a.tipo]||AVISO_CFG.info;return`<div class="card aviso-item" style="border-left-color:${t.color}"><div style="display:flex;justify-content:space-between"><div style="flex:1"><p style="font-size:15px">${t.icon} ${a.texto}</p><p style="color:#78716C;font-size:12px;margin-top:5px">${fmtDate(a.data)}</p></div>${podeEditar()?`<button class="remove-btn" onclick="remAviso(${a.id})">✕</button>`:''}</div></div>`;}).join("")}
+  </div>`;
+}
+
+function tabPendencias(o){
+  const pends=safeArr(o.pendencias);
+  const ab=pends.filter(p=>!p.concluida);
+  const ck=pends.filter(p=>p.concluida);
+  function pi(p){const pc=PRIO_CFG[p.prioridade]||PRIO_CFG.media;return`<div class="card pend-item" style="opacity:${p.concluida?.6:1}"><input type="checkbox" ${p.concluida?"checked":""} ${podeEditar()?'':'disabled'} onchange="togPend(${p.id})"><span style="flex:1;font-size:15px;${p.concluida?"text-decoration:line-through":""}">${p.texto}</span><span class="badge" style="background:#F5F0E8;color:${pc.color}">${pc.label}</span>${podeEditar()?`<button class="remove-btn" onclick="remPend(${p.id})">✕</button>`:''}</div>`;}
+  return `<div>${podeEditar()?`<button class="btn btn-amber" style="margin-bottom:20px" onclick="abrirModal('modal-pend')">+ Adicionar Pendência</button>`:''}
+    ${!pends.length?'<p class="empty">Sem pendências.</p>':""}
+    ${ab.map(pi).join("")}
+    ${ck.length?`<p style="font-size:12px;color:#78716C;font-weight:700;text-transform:uppercase;margin:16px 0 8px">Concluídas</p>${ck.map(pi).join("")}`:""}
+  </div>`;
+}
+
+function tabAtualizacoes(o){
+  const at=safeArr(o.atualizacoes);
+  return `<div>${podeEditar()?`<button class="btn btn-green" style="margin-bottom:24px" onclick="abrirModal('modal-atu')">+ Registrar Atualização</button>`:''}
+    ${!at.length?'<p class="empty">Sem atualizações.</p>':at.map((a,i)=>`<div style="display:flex;gap:14px;margin-bottom:18px">
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">${at.length-i}</div>
+        ${i<at.length-1?'<div style="width:2px;flex:1;background:#E8DFC8;margin-top:4px"></div>':""}
+      </div>
+      <div class="card" style="flex:1;padding:14px"><div style="display:flex;justify-content:space-between"><p style="font-size:14px;flex:1;padding-right:10px">${a.texto}</p>${podeEditar()?`<button class="remove-btn" onclick="remAtu(${a.id})">✕</button>`:''}</div><p style="color:#78716C;font-size:12px;margin-top:5px">${fmtDate(a.data)}</p></div>
+    </div>`).join("")}
+  </div>`;
+}
+
+// ── AÇÕES ──────────────────────────────────────────────────────────────
+function mudarStatus(val){
+  obras=obras.map(o=>o.id===obraAtiva?{...o,status:val}:o);
+  debSalvar(obraAtiva); renderDetalhe();
+}
+function mudarProg(val){
+  document.getElementById("pct").textContent=val+"%";
+  document.getElementById("pfill").style.width=val+"%";
+  obras=obras.map(o=>o.id===obraAtiva?{...o,progresso:Number(val)}:o);
+  debSalvar(obraAtiva);
+}
+function togPend(pid){
+  obras=obras.map(o=>{if(o.id!==obraAtiva)return o;return{...o,pendencias:safeArr(o.pendencias).map(p=>p.id===pid?{...p,concluida:!p.concluida}:p)};});
+  debSalvar(obraAtiva); renderConteudo(); renderAbas();
+}
+function remAviso(aid){
+  if(!confirm("Remover?"))return;
+  obras=obras.map(o=>o.id!==obraAtiva?o:{...o,avisos:safeArr(o.avisos).filter(a=>a.id!==aid)});
+  debSalvar(obraAtiva); renderConteudo(); renderAbas();
+}
+function remPend(pid){
+  if(!confirm("Remover?"))return;
+  obras=obras.map(o=>o.id!==obraAtiva?o:{...o,pendencias:safeArr(o.pendencias).filter(p=>p.id!==pid)});
+  debSalvar(obraAtiva); renderConteudo(); renderAbas();
+}
+function remAtu(aid){
+  if(!confirm("Remover?"))return;
+  obras=obras.map(o=>o.id!==obraAtiva?o:{...o,atualizacoes:safeArr(o.atualizacoes).filter(a=>a.id!==aid)});
+  debSalvar(obraAtiva); renderConteudo();
+}
+
+// ── MODAIS ─────────────────────────────────────────────────────────────
+function abrirModal(id){ document.getElementById(id).classList.add("open"); }
+function fecharModal(id){ document.getElementById(id).classList.remove("open"); }
+document.querySelectorAll(".modal-overlay").forEach(el=>{
+  el.addEventListener("click",e=>{if(e.target===el)fecharModal(el.id);});
+});
+
+function preencherDatalistsObra(){
+  const fiscais=[...new Set(obras.map(o=>o.fiscal).filter(Boolean))].sort();
+  const resps  =[...new Set(obras.map(o=>o.responsavel).filter(Boolean))].sort();
+  const dlF=document.getElementById('dl-fiscal');
+  const dlR=document.getElementById('dl-resp');
+  if(dlF) dlF.innerHTML=fiscais.map(f=>`<option value="${f}">`).join('');
+  if(dlR) dlR.innerHTML=resps.map(r=>`<option value="${r}">`).join('');
+}
+
+function abrirModalNovaObra(){
+  editandoId=null;
+  document.getElementById("modal-obra-titulo").textContent="Nova Obra";
+  ['f-nome','f-objeto','f-fiscal','f-resp','f-forn','f-instr','f-ged','f-valor',
+   'f-aditivo-dias','f-aditivo-valor','f-link','f-inicio','f-prazo-dias','f-vistoria-data']
+    .forEach(id=>{const el=document.getElementById(id);if(el) el.value='';});
+  document.getElementById("f-vistoria").checked=false;
+  document.getElementById("f-status").value='andamento';
+  preencherDatalistsObra();
+  abrirModal("modal-obra");
+}
+
+function editarObra(id){
+  const o=obras.find(x=>x.id===id); if(!o) return;
+  editandoId=id;
+  document.getElementById("modal-obra-titulo").textContent="Editar Obra";
+  document.getElementById("f-nome").value=o.nome||"";
+  document.getElementById("f-objeto").value=o.objeto||"";
+  document.getElementById("f-fiscal").value=o.fiscal||"";
+  document.getElementById("f-resp").value=o.responsavel||"";
+  document.getElementById("f-forn").value=o.fornecedor||"";
+  document.getElementById("f-instr").value=o.instrumento||"";
+  document.getElementById("f-ged").value=o.idGed||"";
+  document.getElementById("f-valor").value=o.valor?formatarMoeda(o.valor):"";
+  document.getElementById("f-aditivo-dias").value=o.aditivoDias||"";
+  document.getElementById("f-aditivo-valor").value=o.aditivoValor?formatarMoeda(o.aditivoValor):"";
+  document.getElementById("f-link").value=o.linkPasta||"";
+  document.getElementById("f-vistoria").checked=o.vistoriaRealizada||false;
+  document.getElementById("f-vistoria-data").value=toInputDate(o.vistoriaData);
+  document.getElementById("f-inicio").value=toInputDate(o.inicio);
+  document.getElementById("f-prazo-dias").value=o.prazoDias||"";
+  document.getElementById("f-status").value=o.status||"andamento";
+  preencherDatalistsObra();
+  abrirModal("modal-obra");
+}
+
+function salvarObra(){
+  if(bloqueadoPorPermissao()) return;
+  const nome=document.getElementById("f-nome").value.trim();
+  if(!nome){alert("Preencha o nome.");return;}
+  if(!editandoId && !document.getElementById("f-valor").value.trim()){alert("Preencha o valor.");return;}
+  const inicio=document.getElementById("f-inicio").value;
+  const prazoDias=document.getElementById("f-prazo-dias").value;
+  const prazoFinal=calcPrazoFinal(inicio,prazoDias,document.getElementById('f-aditivo-dias').value);
+  const valor=parseValorBR(document.getElementById("f-valor").value);
+  const aditivoValor=parseValorBR(document.getElementById("f-aditivo-valor").value);
+
+  if(editandoId){
+    const o=obras.find(x=>x.id===editandoId);
+    obras=obras.map(x=>x.id!==editandoId?x:{
+      ...x, nome,
+      objeto:document.getElementById("f-objeto").value.trim(),
+      fiscal:document.getElementById("f-fiscal").value.trim(),
+      responsavel:document.getElementById("f-resp").value.trim(),
+      fornecedor:document.getElementById("f-forn").value.trim(),
+      instrumento:document.getElementById("f-instr").value.trim(),
+      idGed:document.getElementById("f-ged").value.trim(),
+      valor,
+      aditivoDias:document.getElementById("f-aditivo-dias").value.trim(),
+      aditivoValor,
+      linkPasta:document.getElementById("f-link").value.trim(),
+      vistoriaRealizada:document.getElementById("f-vistoria").checked,
+      vistoriaData:document.getElementById("f-vistoria-data").value,
+      inicio:inicio||x.inicio,
+      prazoDias:prazoDias||x.prazoDias,
+      prazo:calcPrazoFinal(inicio||x.inicio, prazoDias||x.prazoDias, document.getElementById('f-aditivo-dias').value||x.aditivoDias)||x.prazo,
+      status:document.getElementById("f-status").value,
+    });
+    salvarUma(editandoId);
+    fecharModal("modal-obra");
+    editandoId=null;
+    document.getElementById("modal-obra-titulo").textContent="Nova Obra";
+    if(obraAtiva) renderDetalhe(); else renderLista();
+  } else {
+    const nova={
+      id:uid(), nome,
+      objeto:document.getElementById("f-objeto").value.trim(),
+      fiscal:document.getElementById("f-fiscal").value.trim(),
+      responsavel:document.getElementById("f-resp").value.trim(),
+      fornecedor:document.getElementById("f-forn").value.trim(),
+      instrumento:document.getElementById("f-instr").value.trim(),
+      idGed:document.getElementById("f-ged").value.trim(),
+      valor,
+      aditivoDias:document.getElementById("f-aditivo-dias").value.trim(),
+      aditivoValor,
+      linkPasta:document.getElementById("f-link").value.trim(),
+      vistoriaRealizada:document.getElementById("f-vistoria").checked,
+      vistoriaData:document.getElementById("f-vistoria-data").value,
+      inicio, prazoDias, prazo:prazoFinal,
+      status:document.getElementById("f-status").value,
+      statusOriginal:"",
+      progresso:0, avisos:[], pendencias:[], atualizacoes:[],
+    };
+    obras.push(nova);
+    salvarUma(nova.id);
+    fecharModal("modal-obra");
+    popularFiltros();
+    renderLista();
+  }
+  ["f-nome","f-objeto","f-fiscal","f-resp","f-forn","f-instr","f-ged","f-valor","f-aditivo-dias","f-aditivo-valor","f-link","f-inicio","f-prazo-dias","f-vistoria-data"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("f-vistoria").checked=false;
+}
+
+function addAviso(){
+  const txt=document.getElementById("f-aviso").value.trim(); if(!txt)return;
+  const novo={id:uid(),texto:txt,data:hoje(),tipo:document.getElementById("f-aviso-tipo").value};
+  obras=obras.map(o=>o.id!==obraAtiva?o:{...o,avisos:[...safeArr(o.avisos),novo]});
+  debSalvar(obraAtiva); fecharModal("modal-aviso");
+  document.getElementById("f-aviso").value="";
+  renderConteudo(); renderAbas();
+}
+function addPendencia(){
+  const tipo=document.getElementById("f-pend-tipo").value;
+  if(!tipo){alert("Selecione o tipo de pendência.");return;}
+  const TIPOS={"assinar_termo":"Aguardando assinatura do Termo de Recebimento","aguard_avcb":"Aguardando emissão do AVCB","aguard_nf":"Aguardando envio de Nota Fiscal pelo fornecedor","aguard_relatorio":"Aguardando envio de relatório pelo fornecedor","aguard_pagamento":"Aguardando pagamento da medição","medicao_validar":"Aguardando validação da medição pelo fiscal","validar_termo":"Aguardando validação do Termo de Recebimento","analisar_aditivo":"Analisar solicitação de aditivo","elaborar_termo_rec":"Elaborar Termo de Recebimento Definitivo","medicao_elaborar":"Medição em elaboração","reuniao_abertura":"Realizar reunião de abertura de obra","outro":"Outros"};
+  const descExtra=document.getElementById("f-pend").value.trim();
+  const textoBase=TIPOS[tipo]||tipo;
+  const texto=descExtra?textoBase+' — '+descExtra:textoBase;
+  const nova={id:uid(),tipo,texto,prioridade:document.getElementById("f-pend-prio").value,concluida:false};
+  obras=obras.map(o=>o.id!==obraAtiva?o:{...o,pendencias:[...safeArr(o.pendencias),nova]});
+  debSalvar(obraAtiva); fecharModal("modal-pend");
+  document.getElementById("f-pend").value="";
+  document.getElementById("f-pend-tipo").value="";
+  renderConteudo(); renderAbas();
+}
+function addAtualizacao(){
+  const txt=document.getElementById("f-atu").value.trim(); if(!txt)return;
+  const nova={id:uid(),texto:txt,data:hoje()};
+  obras=obras.map(o=>o.id!==obraAtiva?o:{...o,atualizacoes:[nova,...safeArr(o.atualizacoes)]});
+  debSalvar(obraAtiva); fecharModal("modal-atu");
+  document.getElementById("f-atu").value="";
+  renderConteudo();
+}
+
+
+// ── COMENTÁRIOS QUINZENAIS ──────────────────────────────────────────────────
+// quinzenaAtual, quinzenaLabel, temRetornoSemanal, temComentarioQuinzena
+// são importados de src/utils.js no topo deste script.
+
+function abrirModalComentario(){
+  const qa = quinzenaAtual();
+  document.getElementById("coment-quinzena-label").textContent = quinzenaLabel(qa);
+  const o = getObra();
+  const cs = safeArr(o.comentariosQuinzenais);
+  const existente = cs.find(c => c.data === qa);
+  document.getElementById("f-coment").value = existente ? existente.texto : '';
+  abrirModal('modal-coment');
+}
+
+function salvarComentario(){
+  const txt = document.getElementById("f-coment").value.trim();
+  if(!txt) return;
+  const qa = quinzenaAtual();
+  obras = obras.map(o => {
+    if(o.id !== obraAtiva) return o;
+    const cs = safeArr(o.comentariosQuinzenais).filter(c => c.data !== qa);
+    cs.push({data: qa, texto: txt});
+    cs.sort((a,b) => a.data.localeCompare(b.data));
+    return {...o, comentariosQuinzenais: cs};
+  });
+  debSalvar(obraAtiva);
+  fecharModal('modal-coment');
+  document.getElementById("f-coment").value = '';
+  renderConteudo(); renderAbas();
+}
+
+function tabComentarios(o){
+  const cs = safeArr(o.comentariosQuinzenais);
+  const qa = quinzenaAtual();
+  const temAtual = cs.some(c => c.data === qa);
+  const sorted = [...cs].sort((a,b) => b.data.localeCompare(a.data));
+
+  let html = `<div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+      ${isAdmin() ? `<button class="btn btn-dark" onclick="abrirModalComentario()">
+        ${temAtual ? '✏️ Editar Comentário' : '+ Novo Comentário'} — ${quinzenaLabel(qa)}
+      </button>` : ''}
+      ${!temAtual ? `<span style="background:#FEE2E2;color:#EF4444;padding:4px 12px;border-radius:8px;font-size:12px;font-weight:700">⚠️ Sem comentário nesta quinzena</span>` : ''}
+    </div>`;
+
+  if(!sorted.length){
+    html += `<p class="empty">Nenhum comentário registrado.</p>`;
+  } else {
+    // Comparação entre as duas últimas quinzenas
+    if(sorted.length >= 2){
+      html += `<div class="card" style="padding:20px;margin-bottom:20px;border-left:4px solid var(--gold)">
+        <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:16px">📊 Comparação Quinzenal</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div>
+            <p style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:6px">${quinzenaLabel(sorted[1].data)}</p>
+            <p style="font-size:13px;line-height:1.6;color:#555">${sorted[1].texto}</p>
+          </div>
+          <div style="border-left:1px solid var(--border);padding-left:16px">
+            <p style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:6px">${quinzenaLabel(sorted[0].data)} ← Atual</p>
+            <p style="font-size:13px;line-height:1.6;color:var(--ink)">${sorted[0].texto}</p>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    html += `<h4 style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px">Histórico</h4>`;
+    sorted.forEach(c => {
+      const isAtual = c.data === qa;
+      html += `<div class="card" style="padding:16px;margin-bottom:10px;${isAtual?'border-left:3px solid var(--gold)':''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-size:12px;font-weight:700;color:${isAtual?'var(--gold)':'var(--muted)'}">${quinzenaLabel(c.data)}</span>
+          ${isAtual?`<span style="background:#FEF3C7;color:#92400E;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700">ATUAL</span>`:''}
+        </div>
+        <p style="font-size:14px;line-height:1.6">${c.texto}</p>
+      </div>`;
+    });
+  }
+
+  html += `</div>`;
+  return html;
+}
+
+
+// ── CALENDÁRIO ──────────────────────────────────────────────────────────────
+let calAno = new Date().getFullYear();
+let calMes = new Date().getMonth();
+let vistaCalendario = 'mensal';
+let eventoEditando = null;
+let eventoDetalhe = null;
+
+function setVistaCalendario(v){
+  vistaCalendario = v;
+  document.getElementById('btn-cal-mensal').className = v==='mensal'?'btn btn-dark':'btn btn-ghost';
+  document.getElementById('btn-cal-lista').className = v==='lista'?'btn btn-dark':'btn btn-ghost';
+  renderCalendario();
+}
+
+function navMes(d){ calMes+=d; if(calMes>11){calMes=0;calAno++;} if(calMes<0){calMes=11;calAno--;} renderCalendario(); }
+function irHoje(){ calAno=new Date().getFullYear(); calMes=new Date().getMonth(); renderCalendario(); }
+
+function todosEventos(){
+  const evs=[];
+  obras.forEach(o=>{
+    safeArr(o.eventos).forEach(ev=>{
+      safeArr(ev.periodos).forEach(p=>{
+        if(p.inicio) evs.push({...ev, obraId:o.id, obraInstr:o.instrumento||o.nome, obraNome:o.nome, periodoInicio:p.inicio, periodoFim:p.fim});
+      });
+    });
+  });
+  return evs;
+}
+
+function renderCalendario(){
+  const meses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const titulo = document.getElementById('cal-titulo');
+  const el = document.getElementById('cal-conteudo');
+  if(!titulo || !el) return;
+  titulo.textContent = meses[calMes]+' '+calAno;
+  if(vistaCalendario==='mensal') el.innerHTML = renderMensal();
+  else el.innerHTML = renderListaSemanal();
+  // Atualizar botões de vista
+  const btnM = document.getElementById('btn-cal-mensal');
+  const btnL = document.getElementById('btn-cal-lista');
+  if(btnM) btnM.className = vistaCalendario==='mensal'?'btn btn-dark':'btn btn-ghost';
+  if(btnL) btnL.className = vistaCalendario==='lista'?'btn btn-dark':'btn btn-ghost';
+}
+
+function renderMensal(){
+  const dias=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const primeiroDia = new Date(calAno, calMes, 1).getDay();
+  const ultimoDia = new Date(calAno, calMes+1, 0).getDate();
+  const evs = todosEventos();
+  const hoje = new Date().toISOString().slice(0,10);
+
+  let html = `<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#E8DFC8;border:1px solid #E8DFC8;border-radius:10px;overflow:hidden">`;
+  dias.forEach(d=>{ html+=`<div style="background:#F5F0E8;padding:8px;text-align:center;font-size:12px;font-weight:700;color:#92400E">${d}</div>`; });
+
+  for(let i=0;i<primeiroDia;i++) html+=`<div style="background:#FFFEF9;padding:8px;min-height:80px"></div>`;
+
+  for(let d=1;d<=ultimoDia;d++){
+    const dataStr = `${calAno}-${String(calMes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const evsHoje = evs.filter(e=>{
+      if(!e.periodoInicio) return false;
+      const ini = e.periodoInicio.slice(0,10);
+      const fim = e.periodoFim ? e.periodoFim.slice(0,10) : ini;
+      return dataStr>=ini && dataStr<=fim;
+    });
+    const isHoje = dataStr===hoje;
+    html+=`<div style="background:#FFFEF9;padding:6px;min-height:80px;${isHoje?'background:#FEF3C7;':''}" >
+      <div style="font-size:13px;font-weight:700;color:${isHoje?'#92400E':'#555'};margin-bottom:4px">${d}</div>
+      ${evsHoje.slice(0,3).map(e=>`<div onclick="verEvento('${e.obraId}','${e.id}')" style="background:#92400E;color:white;border-radius:4px;padding:2px 5px;font-size:10px;margin-bottom:2px;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${e.obraInstr}</div>`).join('')}
+      ${evsHoje.length>3?`<div style="font-size:10px;color:#78716C">+${evsHoje.length-3} mais</div>`:''}
+    </div>`;
+  }
+  html+=`</div>`;
+  return html;
+}
+
+function renderListaSemanal(){
+  const evs = todosEventos();
+  const hoje = new Date(calAno, calMes, 1);
+  const fim = new Date(calAno, calMes+1, 0);
+  const meses=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+
+  // Agrupar por semana
+  let html = '';
+  let semanaEvs = [];
+  let cur = new Date(hoje);
+  while(cur<=fim){
+    const dataStr = cur.toISOString().slice(0,10);
+    const evsD = evs.filter(e=>{
+      if(!e.periodoInicio) return false;
+      const ini = e.periodoInicio.slice(0,10);
+      const fimD = e.periodoFim?e.periodoFim.slice(0,10):ini;
+      return dataStr>=ini && dataStr<=fimD;
+    });
+    if(evsD.length) semanaEvs.push({data:dataStr, dia:cur.getDate(), mes:meses[cur.getMonth()], evs:evsD});
+    cur.setDate(cur.getDate()+1);
+  }
+  if(!semanaEvs.length) return `<p class="empty">Nenhum evento neste mês.</p>`;
+  semanaEvs.forEach(s=>{
+    html+=`<div style="margin-bottom:16px">
+      <div style="font-size:13px;font-weight:700;color:#92400E;border-bottom:1px solid #E8DFC8;padding-bottom:4px;margin-bottom:8px">${s.dia} de ${s.mes}</div>
+      ${s.evs.map(e=>`<div onclick="verEvento('${e.obraId}','${e.id}')" style="display:flex;gap:12px;align-items:center;padding:10px 14px;background:#FFFEF9;border:1px solid #E8DFC8;border-left:4px solid #92400E;border-radius:8px;margin-bottom:6px;cursor:pointer">
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:13px">${e.obraNome}</div>
+          <div style="font-size:11px;color:#92400E">${e.obraInstr}</div>
+          ${e.periodoInicio?`<div style="font-size:11px;color:#78716C">🕐 ${e.periodoInicio.slice(11,16)||''} ${e.periodoFim?' → '+e.periodoFim.slice(11,16):''}</div>`:''}
+        </div>
+      </div>`).join('')}
+    </div>`;
+  });
+  return html;
+}
+
+function verEvento(obraId, evId){
+  const o = obras.find(x=>String(x.id)===String(obraId));
+  if(!o) return;
+  const ev = safeArr(o.eventos).find(e=>String(e.id)===String(evId));
+  if(!ev) return;
+  eventoDetalhe = {obraId, evId};
+  document.getElementById('det-ev-titulo').textContent = o.nome;
+  const podes = podeEditar();
+  document.getElementById('btn-det-editar').style.display = podes?'':'none';
+  document.getElementById('btn-det-excluir').style.display = podes?'':'none';
+  let html = `<div style="font-size:13px;color:#92400E;font-weight:700;margin-bottom:8px">${o.instrumento||''}</div>`;
+  safeArr(ev.periodos).forEach((p,i)=>{
+    html+=`<div style="padding:8px 12px;background:#F5F0E8;border-radius:6px;margin-bottom:6px;font-size:13px">
+      <b>Período ${i+1}:</b> ${p.inicio?p.inicio.replace('T',' ').slice(0,16):'—'} → ${p.fim?p.fim.replace('T',' ').slice(0,16):'—'}
+    </div>`;
+  });
+  if(ev.obs) html+=`<div style="margin-top:10px;padding:10px;background:#FEF3C7;border-radius:6px;font-size:13px">${ev.obs}</div>`;
+  document.getElementById('det-ev-conteudo').innerHTML = html;
+  abrirModal('modal-detalhe-evento');
+}
+
+function editarEventoAtual(){
+  if(!eventoDetalhe) return;
+  fecharModal('modal-detalhe-evento');
+  const o = obras.find(x=>String(x.id)===String(eventoDetalhe.obraId));
+  const ev = safeArr(o.eventos).find(e=>String(e.id)===String(eventoDetalhe.evId));
+  abrirModalEvento(ev, eventoDetalhe.obraId);
+}
+
+function excluirEventoAtual(){
+  if(!eventoDetalhe || !confirm('Excluir este evento?')) return;
+  const {obraId, evId} = eventoDetalhe;
+  obras = obras.map(o=>String(o.id)!==String(obraId)?o:{...o,eventos:safeArr(o.eventos).filter(e=>String(e.id)!==String(evId))});
+  debSalvar(obraId);
+  fecharModal('modal-detalhe-evento');
+  renderCalendario();
+  showToast('🗑 Evento excluído!');
+}
+
+function addPeriodo(inicio='', fim=''){
+  const cont = document.getElementById('f-ev-periodos');
+  const div = document.createElement('div');
+  div.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap';
+  div.innerHTML=`<div style="flex:1"><label class="field-label" style="font-size:11px">Início</label><input type="datetime-local" class="input" style="font-size:12px" value="${inicio}"></div>
+    <div style="flex:1"><label class="field-label" style="font-size:11px">Fim</label><input type="datetime-local" class="input" style="font-size:12px" value="${fim}"></div>
+    <button class="btn btn-ghost" style="font-size:18px;padding:4px 10px;margin-top:18px" onclick="this.parentElement.remove()">✕</button>`;
+  cont.appendChild(div);
+}
+
+function abrirModalEvento(ev, obraIdPresel){
+  eventoEditando = ev || null;
+  // Popular select de obras
+  const sel = document.getElementById('f-ev-obra');
+  sel.innerHTML = '<option value="">Selecione a obra...</option>';
+  obras.filter(o=>o.status!=='concluida').forEach(o=>{
+    const opt = document.createElement('option');
+    opt.value = o.id;
+    opt.textContent = `${o.instrumento||''} — ${o.nome}`;
+    if(obraIdPresel && String(o.id)===String(obraIdPresel)) opt.selected=true;
+    sel.appendChild(opt);
+  });
+  // Limpar periodos
+  document.getElementById('f-ev-periodos').innerHTML='';
+  document.getElementById('f-ev-obs').value='';
+  if(ev){
+    document.getElementById('f-ev-obs').value = ev.obs||'';
+    safeArr(ev.periodos).forEach(p=>addPeriodo(p.inicio||'',p.fim||''));
+  }
+  if(!ev || !safeArr(ev.periodos).length) addPeriodo();
+  abrirModal('modal-evento');
+}
+
+function salvarEvento(){
+  const obraId = document.getElementById('f-ev-obra').value;
+  if(!obraId){alert('Selecione a obra.');return;}
+  const obs = document.getElementById('f-ev-obs').value.trim();
+  const periodosDivs = document.getElementById('f-ev-periodos').children;
+  const periodos = [];
+  for(const d of periodosDivs){
+    const inputs = d.querySelectorAll('input');
+    if(inputs[0]&&inputs[0].value) periodos.push({inicio:inputs[0].value,fim:inputs[1]?inputs[1].value:''});
+  }
+  if(!periodos.length){alert('Adicione pelo menos um período.');return;}
+  const novoEv = {id:eventoEditando?eventoEditando.id:uid(), obs, periodos};
+  // Converter obraId para o tipo correto (numero ou string)
+  const obraIdNum = isNaN(obraId) ? obraId : Number(obraId);
+  obras = obras.map(o=>{
+    if(String(o.id)!==String(obraId)) return o;
+    const evs = safeArr(o.eventos).filter(e=>!eventoEditando||String(e.id)!==String(eventoEditando.id));
+    return {...o, eventos:[...evs,novoEv]};
+  });
+  debSalvar(obraIdNum);
+  fecharModal('modal-evento');
+  eventoEditando=null;
+  const calEl = document.getElementById('cal-conteudo');
+  if(calEl) renderCalendario();
+  showToast('✅ Evento salvo!');
+}
+
+function tabExecucao(o){
+  const evs = safeArr(o.eventos);
+  let html = `<div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h4 style="font-size:15px;font-weight:700">📅 Eventos de Execução</h4>
+      ${podeEditar()?`<button class="btn btn-amber" onclick="abrirModalEvento(null,'${o.id}')" style="font-size:12px">+ Novo Evento</button>`:''}
+    </div>`;
+  if(!evs.length){
+    html+=`<p class="empty">Nenhum evento cadastrado.</p>`;
+  } else {
+    evs.sort((a,b)=>{
+      const ia=safeArr(a.periodos)[0]?.inicio||'';
+      const ib=safeArr(b.periodos)[0]?.inicio||'';
+      return ia.localeCompare(ib);
+    }).forEach(ev=>{
+      html+=`<div class="card" style="padding:14px;margin-bottom:10px">
+        ${safeArr(ev.periodos).map((p,i)=>`<div style="font-size:13px;margin-bottom:4px">
+          <b>Período ${i+1}:</b> ${p.inicio?p.inicio.replace('T',' ').slice(0,16):'—'} → ${p.fim?p.fim.replace('T',' ').slice(0,16):'—'}
+        </div>`).join('')}
+        ${ev.obs?`<div style="font-size:12px;color:#78716C;margin-top:6px;padding:6px 10px;background:#F5F0E8;border-radius:6px">${ev.obs}</div>`:''}
+        ${podeEditar()?`<div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn btn-ghost" style="font-size:11px" onclick="abrirModalEvento(${JSON.stringify(ev).replace(/"/g,'&quot;')},'${o.id}')">✏️ Editar</button>
+          <button class="btn" style="font-size:11px;background:#EF4444;color:white;border:none" onclick="excluirEventoObra('${o.id}','${ev.id}')">🗑 Excluir</button>
+        </div>`:''}
+      </div>`;
+    });
+  }
+  html+=`</div>`;
+  return html;
+}
+
+function excluirEventoObra(obraId, evId){
+  if(!confirm('Excluir este evento?')) return;
+  obras = obras.map(o=>String(o.id)!==String(obraId)?o:{...o,eventos:safeArr(o.eventos).filter(e=>String(e.id)!==String(evId))});
+  debSalvar(obraId);
+  renderConteudo();
+  renderAbas();
+  showToast('🗑 Evento excluído!');
+}
+
+
+// ── RELATÓRIO ──────────────────────────────────────────────────────────────────
+function gerarRelatorio(){
+  if(!podeVerRelatorios()){ showToast("⚠️ Seu perfil não tem acesso a relatórios.", true); return; }
+  const hoje = new Date();
+  const dia = hoje.getDate();
+  const quinzena = dia <= 15 ? "1ª Quinzena" : "2ª Quinzena";
+  const mes = hoje.toLocaleString('pt-BR',{month:'long'});
+  const ano = hoje.getFullYear();
+  const dataFmt = String(hoje.getDate()).padStart(2,'0')+'/'+String(hoje.getMonth()+1).padStart(2,'0')+'/'+ano;
+
+  const total = obras.length;
+  const porStatus = {planejamento:0,andamento:0,concluida:0,pausada:0};
+  obras.forEach(o=>{ if(porStatus[o.status]!==undefined) porStatus[o.status]++; });
+  const comAtraso = obras.filter(o=>o.prazo&&o.status!=='concluida'&&diasR(o.prazo)<0).length;
+  const finalizadas = obras.filter(o=>o.status==='concluida');
+
+  const porResp = {};
+  obras.forEach(o=>{
+    const r = o.responsavel||'Sem responsável';
+    if(!porResp[r]) porResp[r]=[];
+    porResp[r].push(o);
+  });
+
+  let html = `<div style="font-family:'Source Sans 3',sans-serif;color:#1C1917">
+    <div style="text-align:center;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid #E8DFC8">
+      <p style="font-size:11px;color:#78716C;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Banco do Nordeste</p>
+      <h1 style="font-family:'Playfair Display',serif;font-size:24px;font-weight:900;margin-bottom:4px">Relatório Quinzenal de Obras</h1>
+      <p style="font-size:14px;color:#78716C">${quinzena} de ${mes.charAt(0).toUpperCase()+mes.slice(1)} de ${ano} — Emitido em ${dataFmt}</p>
+    </div>
+    <div style="margin-bottom:24px">
+      <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#92400E;border-bottom:1.5px solid #E8DFC8;padding-bottom:6px;margin-bottom:14px">📋 Resumo Geral</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px">
+        <div style="background:#F5F0E8;padding:12px;border-radius:8px;text-align:center"><div style="font-size:24px;font-weight:900;font-family:'Playfair Display',serif">${total}</div><div style="font-size:11px;color:#78716C;margin-top:3px">Total</div></div>
+        <div style="background:#DBEAFE;padding:12px;border-radius:8px;text-align:center"><div style="font-size:24px;font-weight:900;font-family:'Playfair Display',serif;color:#3B82F6">${porStatus.andamento}</div><div style="font-size:11px;color:#78716C;margin-top:3px">Em Andamento</div></div>
+        <div style="background:#FEE2E2;padding:12px;border-radius:8px;text-align:center"><div style="font-size:24px;font-weight:900;font-family:'Playfair Display',serif;color:#EF4444">${comAtraso}</div><div style="font-size:11px;color:#78716C;margin-top:3px">Em Atraso</div></div>
+        <div style="background:#D1FAE5;padding:12px;border-radius:8px;text-align:center"><div style="font-size:24px;font-weight:900;font-family:'Playfair Display',serif;color:#10B981">${porStatus.concluida}</div><div style="font-size:11px;color:#78716C;margin-top:3px">Finalizadas</div></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span style="background:#FEF3C7;color:#92400E;padding:3px 10px;border-radius:6px;font-size:12px">⏳ P/ Iniciar: ${porStatus.planejamento}</span>
+        <span style="background:#FEE2E2;color:#EF4444;padding:3px 10px;border-radius:6px;font-size:12px">⏸️ Pausadas: ${porStatus.pausada}</span>
+      </div>
+    </div>`;
+
+  // LISTA DE INTERVENÇÕES
+  const obrasAtivas = obras.filter(o=>o.status!=='concluida');
+  html+=`<div style="margin-bottom:24px">
+    <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#92400E;border-bottom:1.5px solid #E8DFC8;padding-bottom:6px;margin-bottom:14px">📋 Lista de Intervenções</div>`;
+
+  obrasAtivas.forEach((o,idx)=>{
+    const cs = safeArr(o.comentariosQuinzenais).sort((a,b)=>a.data.localeCompare(b.data));
+    const atual   = cs.length>0 ? cs[cs.length-1] : null;
+    const anteriores = cs.slice(0, cs.length>0 ? cs.length-1 : 0);
+
+    html+=`<div style="margin-bottom:20px;padding:16px;border:1px solid #E8DFC8;border-radius:8px;border-left:4px solid #92400E;">
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:900;color:#92400E;margin-bottom:10px">${idx+1}. ${o.nome}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;color:#444;margin-bottom:12px">
+        ${o.objeto?`<div><span style="font-weight:700">Objeto:</span> ${o.objeto}</div>`:''}
+        ${o.fiscal?`<div><span style="font-weight:700">Fiscal:</span> ${o.fiscal}</div>`:''}
+        ${o.fornecedor?`<div><span style="font-weight:700">Fornecedor:</span> ${o.fornecedor}</div>`:''}
+        ${o.valor?`<div><span style="font-weight:700">Valor:</span> ${formatarMoeda(o.valor)}${o.aditivoValor?` (+${formatarMoeda(o.aditivoValor)})`:''}</div>`:''}
+        ${o.instrumento?`<div><span style="font-weight:700">Instrumento:</span> ${o.instrumento}</div>`:''}
+        ${o.idGed?`<div><span style="font-weight:700">ID no GED:</span> ${o.idGed}</div>`:''}
+      </div>
+      ${anteriores.length>0?`<div style="margin-bottom:8px;padding:10px;background:#F5F0E8;border-radius:6px;font-size:12px">
+        <div style="font-weight:700;color:#78716C;margin-bottom:6px">Comentários anteriores:</div>
+        <div style="color:#444;line-height:1.7">${anteriores.map(c=>c.texto).join(' ')}</div>
+      </div>`:''}
+      ${atual?`<div style="padding:10px;background:#FEF3C7;border-radius:6px;font-size:12px;border-left:3px solid #D97706">
+        <div style="font-weight:700;color:#92400E;margin-bottom:4px">Novo comentário — ${fmtDate(atual.data)}:</div>
+        <div style="color:#1C1917;line-height:1.6">${atual.texto}</div>
+      </div>`:`<div style="padding:10px;background:#FEE2E2;border-radius:6px;font-size:12px;color:#EF4444">⚠️ Sem comentário quinzenal registrado</div>`}
+    </div>`;
+  });
+
+  html+=`</div>`;
+
+
+
+  if(finalizadas.length>0){
+    html+=`<div style="margin-bottom:24px"><div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#92400E;border-bottom:1.5px solid #E8DFC8;padding-bottom:6px;margin-bottom:14px">✅ Obras Finalizadas</div>`;
+    finalizadas.forEach(o=>{
+      html+=`<div style="padding:10px 14px;border:1px solid #D1FAE5;border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">
+        <div><span style="font-weight:700;font-size:13px">${o.nome}</span><span style="font-size:12px;color:#78716C;margin-left:10px">${o.instrumento||''} ${o.responsavel?'| '+o.responsavel:''}</span></div>
+        <span style="font-size:11px;color:#10B981;font-weight:700">✅ Concluída</span>
+      </div>`;
+    });
+    html+=`</div>`;
+  }
+
+  // CONTROLE DE OBRAS
+  const emAndamento = obras.filter(o=>o.status==='andamento' && o.prazo && diasR(o.prazo)>=0);
+  const atrasadoTermino = obras.filter(o=>o.status!=='concluida' && o.status!=='pausada' && o.prazo && diasR(o.prazo)<0);
+  const atrasadoInicio = obras.filter(o=>o.status==='planejamento' && o.prazo && diasR(o.prazo)<0);
+
+  function tabelaControle(lista, titulo, cor){
+    if(!lista.length) return `<div style="margin-bottom:20px">
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:${cor};margin-bottom:10px">${titulo} (0)</div>
+      <p style="font-size:13px;color:#78716C;font-style:italic">Nenhuma obra nesta categoria.</p>
+    </div>`;
+    return `<div style="margin-bottom:24px">
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:${cor};margin-bottom:10px">${titulo} (${lista.length})</div>
+      <table style="width:100%;border-collapse:collapse;font-size:12px">
+        <thead>
+          <tr style="background:#F5F0E8">
+            <th style="text-align:left;padding:7px 10px;border:1px solid #E8DFC8;font-weight:700">Instrumento</th>
+            <th style="text-align:left;padding:7px 10px;border:1px solid #E8DFC8;font-weight:700">Agência / Objeto</th>
+            <th style="text-align:left;padding:7px 10px;border:1px solid #E8DFC8;font-weight:700">Responsável</th>
+            <th style="text-align:center;padding:7px 10px;border:1px solid #E8DFC8;font-weight:700;width:90px">Dias</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${lista.map((o,i)=>{
+            const dr = o.prazo ? diasR(o.prazo) : null;
+            return `<tr style="background:${i%2===0?'#FFFEF9':'#F5F0E8'}">
+              <td style="padding:7px 10px;border:1px solid #E8DFC8;font-weight:700;color:#92400E">${o.instrumento||'—'}</td>
+              <td style="padding:7px 10px;border:1px solid #E8DFC8"><div style="font-weight:600">${o.nome}</div><div style="color:#78716C;font-size:11px">${o.objeto?o.objeto.slice(0,60)+(o.objeto.length>60?'...':''):''}</div></td>
+              <td style="padding:7px 10px;border:1px solid #E8DFC8">${o.responsavel||'—'}</td>
+              <td style="padding:7px 10px;border:1px solid #E8DFC8;text-align:center;font-weight:700;color:${dr!==null&&dr<0?'#EF4444':'#78716C'}">${dr!==null?dr:'—'}</td>
+            </tr>`;
+          }).join('')}
+          <tr style="background:#E8DFC8;font-weight:700">
+            <td colspan="3" style="padding:7px 10px;border:1px solid #D4C9B0">Total</td>
+            <td style="padding:7px 10px;border:1px solid #D4C9B0;text-align:center">${lista.length}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>`;
+  }
+
+  html+=`<div style="margin-bottom:24px">
+    <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#92400E;border-bottom:1.5px solid #E8DFC8;padding-bottom:6px;margin-bottom:16px">📊 Controle de Obras</div>
+    ${tabelaControle(emAndamento,'✅ Obras em Andamento','#3B82F6')}
+    ${tabelaControle(atrasadoTermino,'⚠️ Obras em Atraso de Término','#EF4444')}
+    ${tabelaControle(atrasadoInicio,'🔴 Obras em Atraso de Início','#F59E0B')}
+  </div>`;
+
+  // FISCAIS
+  const porFiscal = {};
+  obras.forEach(o=>{
+    const f = (o.fiscal||'Sem fiscal').trim();
+    if(!f) return;
+    porFiscal[f] = (porFiscal[f]||0) + 1;
+  });
+  const fiscaisOrdenados = Object.entries(porFiscal).sort((a,b)=>b[1]-a[1]);
+  html+=`<div style="margin-bottom:24px">
+    <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#92400E;border-bottom:1.5px solid #E8DFC8;padding-bottom:6px;margin-bottom:14px">👷 Planilha de Fiscais</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="background:#F5F0E8">
+          <th style="text-align:left;padding:8px 12px;border:1px solid #E8DFC8;font-weight:700">Fiscal</th>
+          <th style="text-align:center;padding:8px 12px;border:1px solid #E8DFC8;font-weight:700;width:120px">Qtd. de Obras</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${fiscaisOrdenados.map(([f,q],i)=>`<tr style="background:${i%2===0?'#FFFEF9':'#F5F0E8'}">
+          <td style="padding:8px 12px;border:1px solid #E8DFC8">${f}</td>
+          <td style="padding:8px 12px;border:1px solid #E8DFC8;text-align:center;font-weight:700">${q}</td>
+        </tr>`).join('')}
+        <tr style="background:#E8DFC8;font-weight:700">
+          <td style="padding:8px 12px;border:1px solid #D4C9B0">Total Geral</td>
+          <td style="padding:8px 12px;border:1px solid #D4C9B0;text-align:center">${obras.length}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>`;
+
+  // FORNECEDORES
+  const porForn = {};
+  obras.forEach(o=>{
+    const f = (o.fornecedor||'Sem fornecedor').trim();
+    if(!f) return;
+    porForn[f] = (porForn[f]||0) + 1;
+  });
+  const fornsOrdenados = Object.entries(porForn).sort((a,b)=>b[1]-a[1]);
+  html+=`<div style="margin-bottom:24px">
+    <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#92400E;border-bottom:1.5px solid #E8DFC8;padding-bottom:6px;margin-bottom:14px">🏢 Planilha de Fornecedores</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="background:#F5F0E8">
+          <th style="text-align:left;padding:8px 12px;border:1px solid #E8DFC8;font-weight:700">Fornecedor</th>
+          <th style="text-align:center;padding:8px 12px;border:1px solid #E8DFC8;font-weight:700;width:120px">Qtd. de Obras</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${fornsOrdenados.map(([f,q],i)=>`<tr style="background:${i%2===0?'#FFFEF9':'#F5F0E8'}">
+          <td style="padding:8px 12px;border:1px solid #E8DFC8">${f}</td>
+          <td style="padding:8px 12px;border:1px solid #E8DFC8;text-align:center;font-weight:700">${q}</td>
+        </tr>`).join('')}
+        <tr style="background:#E8DFC8;font-weight:700">
+          <td style="padding:8px 12px;border:1px solid #D4C9B0">Total Geral</td>
+          <td style="padding:8px 12px;border:1px solid #D4C9B0;text-align:center">${Object.values(porForn).reduce((a,b)=>a+b,0)}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>`;
+
+  html+=`<div style="margin-top:24px;padding-top:12px;border-top:1px solid #E8DFC8;font-size:11px;color:#78716C;text-align:center">Relatório gerado pelo Diário de Obra — ${dataFmt}</div></div>`;
+
+  document.getElementById("relatorio-print").innerHTML=html;
+  abrirModal("modal-relatorio");
+}
+
+function imprimirRelatorio(){
+  if(!podeVerRelatorios()){ showToast("⚠️ Seu perfil não tem acesso a relatórios.", true); return; }
+  const conteudo=document.getElementById("relatorio-print").innerHTML;
+  const janela=window.open('','_blank');
+  janela.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Relatório Quinzenal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:'Source Sans 3',sans-serif;color:#1C1917;padding:24px;max-width:860px;margin:0 auto;}h1,h2,h3{font-family:'Playfair Display',serif;}@media print{body{padding:12px;} div{break-inside:avoid;}}</style>
+</head><body>${conteudo}</body></html>`);
+  janela.document.close();
+  janela.onload=()=>{janela.focus();janela.print();};
+}
+
+
+// ── CENTRAL DE AVISOS ─────────────────────────────────────────────────────────
+const AVISO_TIPO_CFG = {
+  nova_obra:      {icon:'🏗️'},
+  nova_pendencia: {icon:'⚡'},
+  mensagem_adm:   {icon:'✉️'},
+};
+
+async function loadAvisos(){
+  if(!podeEditar()) return;
+  try{
+    const dest = isAdmin() ? '' : (obras.find(o=>o.responsavel&&o.responsavel.toLowerCase()===usuarioAtual.nome.toLowerCase())?.responsavel||usuarioAtual.nome);
+    const r = await chamarAPI({action:'loadAvisos', destinatario:dest});
+    if(r && r.avisos){ avisos=r.avisos; renderBadgeAvisos(); }
+  }catch(e){ /* avisos não são críticos */ }
+}
+
+function renderBadgeAvisos(){
+  const naoLidos = avisos.filter(a=>!a.lido).length;
+  const badge  = document.getElementById('bell-badge');
+  const mBadge = document.getElementById('menu-avisos-badge');
+  if(badge){  badge.style.display  = naoLidos>0?'':'none'; badge.textContent  = naoLidos>9?'9+':naoLidos; }
+  if(mBadge){ mBadge.style.display = naoLidos>0?'':'none'; mBadge.textContent = naoLidos>9?'9+':naoLidos; }
+}
+
+function toggleDropdownAvisos(){
+  const dd = document.getElementById('avisos-dropdown');
+  if(!dd) return;
+  const aberto = dd.classList.contains('open');
+  if(aberto){
+    dd.classList.remove('open');
+  } else {
+    renderDropdownAvisos();
+    dd.classList.add('open');
+    setTimeout(()=>document.addEventListener('click', fecharDropdownFora, {once:true}), 10);
+  }
+}
+
+function fecharDropdownFora(e){
+  const dd   = document.getElementById('avisos-dropdown');
+  const bell = document.getElementById('btn-bell');
+  if(dd && !dd.contains(e.target) && e.target!==bell && !bell.contains(e.target)){
+    dd.classList.remove('open');
+  } else if(dd && dd.classList.contains('open')){
+    document.addEventListener('click', fecharDropdownFora, {once:true});
+  }
+}
+
+function avisoCardHTML(a, compacto=false){
+  const cfg  = AVISO_TIPO_CFG[a.tipo] || {icon:'🔔'};
+  const data = a.data ? fmtDate(a.data.split('T')[0]) : '';
+  return `<div class="aviso-card ${a.lido?'':'nao-lido'}" onclick="abrirAviso('${a.id}','${a.obraId||''}')">
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <span class="aviso-tipo-icon">${cfg.icon}</span>
+      <div style="flex:1;min-width:0">
+        <div class="aviso-msg">${a.mensagem||''}</div>
+        ${a.obraNome?`<div class="aviso-obra">📍 ${a.obraNome}</div>`:''}
+        <div class="aviso-meta">${data}${a.remetente?' · '+a.remetente:''}</div>
+      </div>
+      ${!a.lido&&!compacto?`<button onclick="event.stopPropagation();marcarLidoAviso('${a.id}')" style="background:none;border:1px solid var(--border2);border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;color:var(--muted);flex-shrink:0;align-self:center">Lido</button>`:''}
+    </div>
+  </div>`;
+}
+
+function renderDropdownAvisos(){
+  const lista = document.getElementById('dropdown-avisos-lista');
+  if(!lista) return;
+  const naoLidos = avisos.filter(a=>!a.lido).slice(0,5);
+  lista.innerHTML = naoLidos.length
+    ? naoLidos.map(a=>avisoCardHTML(a,true)).join('')
+    : '<p style="padding:20px 16px;color:var(--muted);font-size:13px;text-align:center">Nenhum aviso não lido</p>';
+}
+
+async function abrirAviso(id, obraId){
+  document.getElementById('avisos-dropdown')?.classList.remove('open');
+  fecharModal('modal-avisos-popup');
+  if(id) await marcarLidoAviso(id);
+  if(obraId) irDetalhe(Number(obraId)||obraId);
+}
+
+async function marcarLidoAviso(id){
+  avisos = avisos.map(a=>a.id===id?{...a,lido:true}:a);
+  renderBadgeAvisos();
+  const central = document.getElementById('view-avisos');
+  if(central?.style.display!=='none') renderCentralAvisos();
+  try{ await chamarAPI({action:'marcarLido',id}); }catch(e){}
+}
+
+async function marcarTodosLidosAvisos(){
+  avisos = avisos.map(a=>({...a,lido:true}));
+  renderBadgeAvisos();
+  fecharModal('modal-avisos-popup');
+  const central = document.getElementById('view-avisos');
+  if(central?.style.display!=='none') renderCentralAvisos();
+  const dest=obras.find(o=>o.responsavel&&o.responsavel.toLowerCase()===usuarioAtual.nome.toLowerCase())?.responsavel||usuarioAtual.nome;
+  try{ await chamarAPI({action:'marcarTodosLidos',destinatario:dest}); }catch(e){}
+}
+
+function mostrarPopupAvisos(){
+  const naoLidos = avisos.filter(a=>!a.lido);
+  if(!naoLidos.length) return;
+  const titulo = document.getElementById('avisos-popup-titulo');
+  if(titulo) titulo.textContent=`🔔 Você tem ${naoLidos.length} aviso(s) não lido(s)`;
+  const lista = document.getElementById('avisos-popup-lista');
+  if(lista){
+    lista.innerHTML = naoLidos.slice(0,5).map(a=>avisoCardHTML(a)).join('');
+    if(naoLidos.length>5) lista.innerHTML+=`<div style="text-align:center;padding:10px"><button onclick="verCentralAvisos();fecharModal('modal-avisos-popup')" class="btn btn-ghost" style="font-size:12px">Ver todos os ${naoLidos.length} avisos →</button></div>`;
+  }
+  abrirModal('modal-avisos-popup');
+}
+
+function verCentralAvisos(){
+  document.getElementById('avisos-dropdown')?.classList.remove('open');
+  setMenuAtivo('avisos');
+  ['lista','detalhe','calendario'].forEach(id=>{
+    const el=document.getElementById('view-'+id);
+    if(el) el.style.display='none';
+  });
+  const v=document.getElementById('view-avisos');
+  if(v){ v.style.display=''; renderCentralAvisos(); }
+}
+
+let abaAvisos='nao-lidos';
+function setAbaAvisos(aba){
+  abaAvisos=aba;
+  ['nao-lidos','historico'].forEach(id=>{
+    const btn=document.getElementById('aba-avisos-'+id);
+    if(btn) btn.classList.toggle('active',id===aba);
+  });
+  const lista=document.getElementById('central-avisos-lista');
+  if(lista) lista.innerHTML=renderListaAvisos();
+}
+
+function renderListaAvisos(){
+  const fil = abaAvisos==='nao-lidos' ? avisos.filter(a=>!a.lido) : avisos.filter(a=>a.lido);
+  if(!fil.length) return `<p class="empty" style="padding:40px 0;text-align:center">Nenhum aviso ${abaAvisos==='nao-lidos'?'não lido':'no histórico'}.</p>`;
+  return fil.map(a=>avisoCardHTML(a)).join('');
+}
+
+function renderCentralAvisos(){
+  const v=document.getElementById('view-avisos');
+  if(!v) return;
+  const naoLidos=avisos.filter(a=>!a.lido).length;
+  v.innerHTML=`<div style="max-width:700px;margin:0 auto;padding:32px 24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+      <h2 style="font-family:'Playfair Display',serif;font-size:24px">🔔 Central de Avisos</h2>
+      <div style="display:flex;gap:8px">
+        ${isAdmin()?`<button class="btn btn-amber" onclick="abrirModalNovoAviso()">+ Novo Aviso</button>`:''}
+        ${naoLidos>0?`<button class="btn btn-ghost" onclick="marcarTodosLidosAvisos()">✓ Marcar todos como lido</button>`:''}
+      </div>
+    </div>
+    <div class="abas" style="margin-bottom:20px">
+      <button class="aba ${abaAvisos==='nao-lidos'?'active':''}" id="aba-avisos-nao-lidos" onclick="setAbaAvisos('nao-lidos')">Não lidos${naoLidos>0?` <span style="background:var(--red);color:white;border-radius:10px;padding:1px 7px;font-size:10px;margin-left:4px">${naoLidos}</span>`:''}</button>
+      <button class="aba ${abaAvisos==='historico'?'active':''}" id="aba-avisos-historico" onclick="setAbaAvisos('historico')">Histórico</button>
+    </div>
+    <div id="central-avisos-lista">${renderListaAvisos()}</div>
+  </div>`;
+}
+
+function abrirModalNovoAviso(){
+  const tecnicos=[...new Set(obras.map(o=>o.responsavel).filter(Boolean))].sort();
+  const fa=document.getElementById('f-aviso-dest');
+  if(fa) fa.innerHTML=tecnicos.map(t=>`<option value="${t}">${t}</option>`).join('');
+  const fm=document.getElementById('f-aviso-msg');
+  if(fm) fm.value='';
+  const fo=document.getElementById('f-aviso-obra');
+  if(fo) fo.innerHTML='<option value="">Nenhuma</option>'+obras.map(o=>`<option value="${o.id}">${o.nome}</option>`).join('');
+  abrirModal('modal-novo-aviso');
+}
+
+async function enviarAvisoAdm(){
+  if(bloqueadoPorPermissao()) return;
+  const dest  = document.getElementById('f-aviso-dest')?.value;
+  const msg   = document.getElementById('f-aviso-msg')?.value.trim();
+  const obraId= document.getElementById('f-aviso-obra')?.value;
+  if(!dest||!msg){showToast('⚠️ Preencha destinatário e mensagem.',true);return;}
+  const obra  = obras.find(o=>String(o.id)===String(obraId));
+  showLoading('Enviando...');
+  try{
+    const r=await chamarAPI({action:'criarAviso',destinatario:dest,tipo:'mensagem_adm',mensagem:msg,obraId:obraId||'',obraNome:obra?.nome||'',remetente:usuarioAtual.nome});
+    if(!r.success) throw new Error(r.error);
+    showToast('✅ Aviso enviado!');
+    fecharModal('modal-novo-aviso');
+  }catch(e){ showToast('⚠️ Erro ao enviar.',true); }
+  finally{ hideLoading(); }
+}
+
+// ── RELATÓRIO PERSONALIZADO ───────────────────────────────────────────────────
+function verRelatorios(){
+  if(!podeVerRelatorios()){ showToast("⚠️ Seu perfil não tem acesso a relatórios.", true); return; }
+  setMenuAtivo('relatorios');
+  toggleMenu();
+  ['lista','detalhe','calendario','avisos'].forEach(id=>{
+    const el=document.getElementById('view-'+id); if(el) el.style.display='none';
+  });
+  const v=document.getElementById('view-relatorios');
+  if(v){ v.style.display=''; renderViewRelatorios(); }
+}
+
+function renderViewRelatorios(){
+  const resps  =[...new Set(obras.map(o=>o.responsavel).filter(Boolean))].sort();
+  const fiscais=[...new Set(obras.map(o=>o.fiscal).filter(Boolean))].sort();
+  const forns  =[...new Set(obras.map(o=>o.fornecedor).filter(Boolean))].sort();
+  const opts=(arr)=>'<option value="">Todos</option>'+arr.map(v=>`<option value="${v}">${v}</option>`).join('');
+  const v=document.getElementById('view-relatorios');
+  if(!v) return;
+  v.innerHTML=`<div style="max-width:940px;margin:0 auto;padding:32px 24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+      <h2 style="font-family:'Playfair Display',serif;font-size:24px">📊 Relatórios Personalizados</h2>
+      <button class="btn btn-green" onclick="imprimirRelPersonalizado()">⬇️ Baixar PDF</button>
+    </div>
+    <div class="card" style="padding:20px;margin-bottom:24px">
+      <div style="font-weight:700;font-size:14px;margin-bottom:14px;color:var(--ink)">Filtros</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px">
+        <div class="filtro-group">
+          <span class="filtro-label">Responsável</span>
+          <select class="filtro-select" id="rp-resp" onchange="renderRelPersonalizado()">${opts(resps)}</select>
+        </div>
+        <div class="filtro-group">
+          <span class="filtro-label">Fiscal</span>
+          <select class="filtro-select" id="rp-fiscal" onchange="renderRelPersonalizado()">${opts(fiscais)}</select>
+        </div>
+        <div class="filtro-group">
+          <span class="filtro-label">Fornecedor</span>
+          <select class="filtro-select" id="rp-forn" onchange="renderRelPersonalizado()">${opts(forns)}</select>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px">
+        <div class="filtro-group">
+          <span class="filtro-label">Valor mínimo</span>
+          <input class="input" id="rp-valor-min" style="width:130px" inputmode="decimal" placeholder="R$ 0,00" oninput="this.value=formatarMoedaInput(this.value);renderRelPersonalizado()">
+        </div>
+        <div class="filtro-group">
+          <span class="filtro-label">Valor máximo</span>
+          <input class="input" id="rp-valor-max" style="width:130px" inputmode="decimal" placeholder="R$ 0,00" oninput="this.value=formatarMoedaInput(this.value);renderRelPersonalizado()">
+        </div>
+        <div class="filtro-group">
+          <span class="filtro-label">Tipo de relatório</span>
+          <div style="display:flex;border:1px solid #D4C9B0;border-radius:8px;overflow:hidden;width:fit-content">
+            <input type="hidden" id="rp-tipo" value="simples">
+            <button id="rp-btn-simples" onclick="setTipoRel('simples')" style="padding:8px 18px;font-size:13px;font-weight:600;background:#3B82F6;color:#fff;border:none;cursor:pointer">Simples</button>
+            <button id="rp-btn-completo" onclick="setTipoRel('completo')" style="padding:8px 18px;font-size:13px;font-weight:600;background:#F5F0E8;color:#78716C;border:none;cursor:pointer;border-left:1px solid #D4C9B0">Completo</button>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
+          <input type="checkbox" id="rp-incluir-pa" onchange="renderRelPersonalizado()" style="width:15px;height:15px;cursor:pointer">
+          Incluir obras com processos administrativos?
+        </label>
+        <button class="btn btn-ghost" onclick="limparRelPersonalizado()" style="font-size:12px;margin-left:auto">✕ Limpar filtros</button>
+      </div>
+    </div>
+    <div id="rp-print"></div>
+  </div>`;
+  renderRelPersonalizado();
+}
+
+function limparRelPersonalizado(){
+  ['rp-resp','rp-fiscal','rp-forn','rp-valor-min','rp-valor-max'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  const paEl=document.getElementById('rp-incluir-pa');if(paEl)paEl.checked=false;
+  setTipoRel('simples');
+}
+
+function setTipoRel(tipo){
+  const tipoEl=document.getElementById('rp-tipo');
+  if(tipoEl) tipoEl.value=tipo;
+  const btnS=document.getElementById('rp-btn-simples');
+  const btnC=document.getElementById('rp-btn-completo');
+  if(btnS&&btnC){
+    btnS.style.cssText=tipo==='simples'
+      ?'padding:8px 18px;font-size:13px;font-weight:600;background:#3B82F6;color:#fff;border:none;cursor:pointer'
+      :'padding:8px 18px;font-size:13px;font-weight:600;background:#F5F0E8;color:#78716C;border:none;cursor:pointer';
+    btnC.style.cssText=tipo==='completo'
+      ?'padding:8px 18px;font-size:13px;font-weight:600;background:#3B82F6;color:#fff;border:none;cursor:pointer;border-left:1px solid #D4C9B0'
+      :'padding:8px 18px;font-size:13px;font-weight:600;background:#F5F0E8;color:#78716C;border:none;cursor:pointer;border-left:1px solid #D4C9B0';
+  }
+  renderRelPersonalizado();
+}
+
+function renderRelPersonalizado(){
+  const fResp  =(document.getElementById('rp-resp')?.value||'').toLowerCase();
+  const fFisc  =(document.getElementById('rp-fiscal')?.value||'').toLowerCase();
+  const fForn  =(document.getElementById('rp-forn')?.value||'').toLowerCase();
+  const fValorMinTxt=document.getElementById('rp-valor-min')?.value||'';
+  const fValorMaxTxt=document.getElementById('rp-valor-max')?.value||'';
+  const fValorMin = fValorMinTxt ? parseValorBR(fValorMinTxt) : null;
+  const fValorMax = fValorMaxTxt ? parseValorBR(fValorMaxTxt) : null;
+  const incluirPA = document.getElementById('rp-incluir-pa')?.checked || false;
+  const tipoRel   = document.getElementById('rp-tipo')?.value || 'simples';
+
+  const fil=obras.filter(o=>{
+    if(o.status==='concluida') return false;
+    if(o.status==='processo_administrativo' && !incluirPA) return false;
+    if(fResp  && (o.responsavel||'').toLowerCase()!==fResp)  return false;
+    if(fFisc  && (o.fiscal||'').toLowerCase()!==fFisc)       return false;
+    if(fForn  && (o.fornecedor||'').toLowerCase()!==fForn)   return false;
+    if(fValorMin!=null || fValorMax!=null){
+      const totalValor=(Number(o.valor)||0)+(Number(o.aditivoValor)||0);
+      if(fValorMin!=null && totalValor<fValorMin) return false;
+      if(fValorMax!=null && totalValor>fValorMax) return false;
+    }
+    return true;
+  }).sort((a,b)=>{
+    const ia=typeof a.id==='number'?a.id:parseInt(a.id)||0;
+    const ib=typeof b.id==='number'?b.id:parseInt(b.id)||0;
+    return ib-ia;
+  });
+
+  const dataFmt=new Date().toLocaleDateString('pt-BR');
+  const titulos=[fResp,fFisc,fForn].filter(Boolean);
+  const subtitulo=titulos.length ? titulos.join(' · ') : 'Todas as obras';
+  const completo = tipoRel==='completo';
+
+  const ultimaAtu = o => {
+    const ats=safeArr(o.atualizacoes);
+    return ats.length ? ats[0].texto : '—';
+  };
+
+  // Links salvos sem esquema ("drive.google.com/...") viram link relativo e quebram.
+  // Prefixar https:// também neutraliza esquemas indesejados (javascript:, data:).
+  const urlPasta = u => /^https?:\/\//i.test(u) ? u : 'https://' + String(u).replace(/^\/+/, '');
+
+  let html=`<div style="font-family:'Source Sans 3',sans-serif;color:#1C1917">
+    <div style="text-align:center;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #E8DFC8">
+      <p style="font-size:11px;color:#78716C;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Banco do Nordeste</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;margin-bottom:4px">Relatório Personalizado${completo?' — Completo':''}</h2>
+      <p style="font-size:13px;color:#78716C">${subtitulo} — Emitido em ${dataFmt}</p>
+    </div>`;
+
+  if(!fil.length){
+    html+=`<p style="text-align:center;color:#78716C;padding:40px 0;font-style:italic">Nenhuma obra encontrada com os filtros selecionados.</p>`;
+  } else {
+    html+=`<table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead>
+        <tr style="background:#F5F0E8">
+          <th style="text-align:left;padding:8px 10px;border:1px solid #E8DFC8;font-weight:700;white-space:nowrap">AF</th>
+          <th style="text-align:left;padding:8px 10px;border:1px solid #E8DFC8;font-weight:700">Agência</th>
+          <th style="text-align:left;padding:8px 10px;border:1px solid #E8DFC8;font-weight:700">Objeto</th>
+          <th style="text-align:left;padding:8px 10px;border:1px solid #E8DFC8;font-weight:700">Fornecedor</th>
+          <th style="text-align:right;padding:8px 10px;border:1px solid #E8DFC8;font-weight:700;white-space:nowrap">Valor (R$)</th>
+          <th style="text-align:center;padding:8px 10px;border:1px solid #E8DFC8;font-weight:700;white-space:nowrap">Prazo Final</th>
+          ${completo?`<th style="text-align:center;padding:8px 10px;border:1px solid #E8DFC8;font-weight:700;white-space:nowrap">Status</th>
+          <th style="text-align:left;padding:8px 10px;border:1px solid #E8DFC8;font-weight:700">Última Atualização</th>
+          <th style="text-align:center;padding:8px 10px;border:1px solid #E8DFC8;font-weight:700;white-space:nowrap">Pasta</th>`:''}
+        </tr>
+      </thead>
+      <tbody>
+        ${fil.map((o,i)=>{
+          const cfg=STATUS_CFG[o.status]||{label:o.status,color:'#78716C',bg:'#F5F0E8'};
+          return `<tr style="background:${i%2===0?'#FFFEF9':'#F5F0E8'}">
+            <td style="padding:7px 10px;border:1px solid #E8DFC8;font-weight:700;color:#92400E;white-space:nowrap">${o.instrumento||'—'}</td>
+            <td style="padding:7px 10px;border:1px solid #E8DFC8;font-weight:600">${o.nome||'—'}</td>
+            <td style="padding:7px 10px;border:1px solid #E8DFC8;color:#44403C">${o.objeto||'—'}</td>
+            <td style="padding:7px 10px;border:1px solid #E8DFC8;color:#44403C">${o.fornecedor||'—'}</td>
+            <td style="padding:7px 10px;border:1px solid #E8DFC8;text-align:right;color:#44403C">${o.valor?formatarMoeda(o.valor)+(o.aditivoValor?` (+${formatarMoeda(o.aditivoValor)})`:''):'—'}</td>
+            <td style="padding:7px 10px;border:1px solid #E8DFC8;text-align:center;color:#44403C">${fmtDate(o.prazo)||'—'}</td>
+            ${completo?`<td style="padding:7px 10px;border:1px solid #E8DFC8;text-align:center">
+              <span style="background:${cfg.bg};color:${cfg.color};padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap">${cfg.label}</span>
+            </td>
+            <td style="padding:7px 10px;border:1px solid #E8DFC8;color:#44403C;font-size:11px">${ultimaAtu(o)}</td>
+            <td style="padding:7px 10px;border:1px solid #E8DFC8;text-align:center;white-space:nowrap">${o.linkPasta?`<a href="${urlPasta(o.linkPasta)}" target="_blank" rel="noopener" style="color:#1D4ED8;font-size:11px;font-weight:600;text-decoration:underline">📁 Abrir</a>`:'<span style="color:#A8A29E">—</span>'}</td>`:''}
+          </tr>`;
+        }).join('')}
+        <tr style="background:#E8DFC8;font-weight:700">
+          <td colspan="${completo?8:5}" style="padding:7px 10px;border:1px solid #D4C9B0">Total</td>
+          <td style="padding:7px 10px;border:1px solid #D4C9B0;text-align:center">${fil.length} obra${fil.length!==1?'s':''}</td>
+        </tr>
+      </tbody>
+    </table>`;
+  }
+
+  html+=`<div style="margin-top:20px;font-size:11px;color:#78716C;text-align:center">Relatório gerado pelo Diário de Obra — ${dataFmt}</div></div>`;
+  const el=document.getElementById('rp-print');
+  if(el) el.innerHTML=html;
+}
+
+function imprimirRelPersonalizado(){
+  if(!podeVerRelatorios()){ showToast("⚠️ Seu perfil não tem acesso a relatórios.", true); return; }
+  const conteudo=document.getElementById('rp-print').innerHTML;
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Relatório Personalizado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Source Sans 3',sans-serif;padding:24px}@media print{body{padding:0}}</style>
+    </head><body>${conteudo}</body></html>`);
+  w.document.close();
+  w.focus();
+  setTimeout(()=>w.print(),500);
+}
+
+// ── FORNECEDORES ──────────────────────────────────────────────────────────────
+
+async function loadFornecedores(){
+  try{
+    const r = await chamarAPI({action:'loadFornecedores'});
+    if(r && r.fornecedores) fornecedores = r.fornecedores;
+  }catch(e){}
+}
+
+function verFornecedores(){
+  setMenuAtivo('fornecedores');
+  toggleMenu();
+  setTimeout(()=>mostrarView('fornecedores'), 300);
+}
+
+function formatarCNPJ(v){
+  const d=v.replace(/\D/g,'').slice(0,14);
+  if(d.length<=2) return d;
+  if(d.length<=5) return d.slice(0,2)+'.'+d.slice(2);
+  if(d.length<=8) return d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5);
+  if(d.length<=12) return d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5,8)+'/'+d.slice(8);
+  return d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5,8)+'/'+d.slice(8,12)+'-'+d.slice(12);
+}
+
+function renderViewFornecedores(){
+  const v=document.getElementById('view-fornecedores');
+  if(!v) return;
+  v.innerHTML=`<div style="max-width:1100px;margin:0 auto;padding:32px 24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+      <h2 style="font-family:'Playfair Display',serif;font-size:24px">🏢 Fornecedores</h2>
+      ${podeEditar()?`<button class="btn btn-dark" onclick="abrirModalFornecedor(null)">+ Novo Fornecedor</button>`:''}
+    </div>
+    <div id="forn-lista"></div>
+  </div>`;
+  renderListaFornecedores();
+}
+
+function renderListaFornecedores(){
+  const el=document.getElementById('forn-lista');
+  if(!el) return;
+  if(!fornecedores.length){
+    el.innerHTML=`<div class="card" style="padding:48px;text-align:center;color:var(--muted);font-style:italic">Nenhum fornecedor cadastrado.</div>`;
+    return;
+  }
+  el.innerHTML=`<div class="card" style="padding:0;overflow:hidden">
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="background:var(--paper2)">
+          <th style="text-align:left;padding:12px 16px;font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border2)">Empresa</th>
+          <th style="text-align:left;padding:12px 16px;font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border2)">CNPJ</th>
+          <th style="text-align:left;padding:12px 16px;font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border2)">Endereço</th>
+          <th style="text-align:left;padding:12px 16px;font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border2)">Contato</th>
+          <th style="text-align:left;padding:12px 16px;font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border2)">Telefone</th>
+          <th style="text-align:left;padding:12px 16px;font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border2)">E-mail</th>
+          ${podeEditar()?`<th style="padding:12px 16px;border-bottom:1px solid var(--border2)"></th>`:''}
+        </tr>
+      </thead>
+      <tbody>
+        ${fornecedores.map((f,i)=>`<tr style="border-bottom:1px solid var(--border2);background:${i%2===0?'var(--paper)':'var(--paper2)'}">
+          <td style="padding:12px 16px;font-weight:600;color:var(--ink)">${f.nome||'—'}</td>
+          <td style="padding:12px 16px;color:var(--muted);font-size:12px">${f.cnpj||'—'}</td>
+          <td style="padding:12px 16px;color:var(--muted);font-size:12px;max-width:200px">${f.endereco||'—'}</td>
+          <td style="padding:12px 16px;color:var(--muted)">${f.contatoNome||'—'}</td>
+          <td style="padding:12px 16px;color:var(--muted)">${f.contatoTel||'—'}</td>
+          <td style="padding:12px 16px;color:var(--muted)">${f.contatoEmail?`<a href="mailto:${f.contatoEmail}" style="color:var(--blue)">${f.contatoEmail}</a>`:'—'}</td>
+          ${podeEditar()?`<td style="padding:8px 12px;white-space:nowrap">
+            <button class="btn btn-ghost" style="font-size:12px;padding:4px 10px" onclick="abrirModalFornecedor('${f.id}')">✏️</button>
+            <button class="btn btn-ghost" style="font-size:12px;padding:4px 10px;color:#EF4444" onclick="deletarFornecedor('${f.id}')">🗑️</button>
+          </td>`:''}
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function abrirModalFornecedor(id){
+  editandoFornecedorId = id;
+  const f = id ? fornecedores.find(x=>String(x.id)===String(id)) : null;
+  document.getElementById('modal-forn-titulo').textContent = f ? 'Editar Fornecedor' : 'Novo Fornecedor';
+  document.getElementById('ff-nome').value   = f?.nome||'';
+  document.getElementById('ff-cnpj').value   = f?.cnpj||'';
+  document.getElementById('ff-end').value    = f?.endereco||'';
+  document.getElementById('ff-contato').value= f?.contatoNome||'';
+  document.getElementById('ff-tel').value    = f?.contatoTel||'';
+  document.getElementById('ff-email').value  = f?.contatoEmail||'';
+  abrirModal('modal-fornecedor');
+}
+
+async function salvarFornecedor(){
+  if(bloqueadoPorPermissao()||bloqueadoPorCache()) return;
+  const nome=document.getElementById('ff-nome').value.trim();
+  if(!nome){ alert('Preencha o nome da empresa.'); return; }
+  const f={
+    id:   editandoFornecedorId || uid(),
+    nome,
+    cnpj:        document.getElementById('ff-cnpj').value.trim(),
+    endereco:    document.getElementById('ff-end').value.trim(),
+    contatoNome: document.getElementById('ff-contato').value.trim(),
+    contatoTel:  document.getElementById('ff-tel').value.trim(),
+    contatoEmail:document.getElementById('ff-email').value.trim(),
+  };
+  try{
+    const r=await chamarAPI({action:'saveFornecedor', fornecedor:JSON.stringify(f)}, 1);
+    if(r && r.success){
+      if(editandoFornecedorId){
+        fornecedores=fornecedores.map(x=>String(x.id)===String(f.id)?f:x);
+      } else {
+        fornecedores=[...fornecedores, f];
+      }
+      fecharModal('modal-fornecedor');
+      renderListaFornecedores();
+      showToast('✅ Fornecedor salvo!');
+    } else {
+      showToast('⚠️ Erro ao salvar: '+(r&&r.error||'resposta inválida'), true);
+    }
+  }catch(e){ showToast('⚠️ Erro ao salvar. Verifique sua conexão.', true); }
+}
+
+async function deletarFornecedor(id){
+  if(bloqueadoPorPermissao()||bloqueadoPorCache()) return;
+  if(!confirm('Excluir este fornecedor?')) return;
+  try{
+    const r=await chamarAPI({action:'deleteFornecedor', id:String(id)}, 1);
+    if(r && r.success){
+      fornecedores=fornecedores.filter(x=>String(x.id)!==String(id));
+      renderListaFornecedores();
+      showToast('✅ Fornecedor excluído!');
+    } else {
+      showToast('⚠️ Erro ao excluir.', true);
+    }
+  }catch(e){ showToast('⚠️ Erro ao excluir. Verifique sua conexão.', true); }
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+// Expõe as funções chamadas por atributos onclick/onchange no HTML.
+// Necessário porque <script type="module"> tem escopo próprio.
+Object.assign(window, {
+  toggleMenu, navegarPara, mostrarView, setMenuAtivo, navegarVisaoGeral,
+  verRelatorios, renderRelPersonalizado, limparRelPersonalizado, imprimirRelPersonalizado, setTipoRel,
+  toggleDropdownAvisos, abrirAviso, marcarLidoAviso, marcarTodosLidosAvisos,
+  verCentralAvisos, setAbaAvisos, abrirModalNovoAviso, enviarAvisoAdm,
+  fazerLogin, logout,
+  irLista, irDetalhe,
+  renderLista, limparFiltros,
+  abrirModal, fecharModal,
+  abrirModalNovaObra, editarObra, salvarObra,
+  apagarObra, finalizarObra, confirmarFinalizacao,
+  mudarStatus, mudarProg,
+  togPend, remAviso, remPend, remAtu,
+  addAviso, addPendencia, addAtualizacao,
+  trocarAba,
+  abrirModalComentario, salvarComentario,
+  navMes, irHoje, setVistaCalendario,
+  abrirModalEvento, salvarEvento, verEvento,
+  editarEventoAtual, excluirEventoAtual, excluirEventoObra, addPeriodo,
+  gerarRelatorio, imprimirRelatorio,
+  formatarMoedaInput,
+  salvarNovaSenha,
+  verFornecedores, renderViewFornecedores, renderListaFornecedores,
+  abrirModalFornecedor, salvarFornecedor, deletarFornecedor, formatarCNPJ,
+  carregar,
+});
+
+// Ponto de entrada. NÃO chama carregar() aqui sem sessão: fazer isso subia o
+// overlay "Carregando obras..." por cima da tela de senha e travava o login
+// enquanto o Apps Script estivesse lento.
+(function iniciar(){
+  let sessao=null;
+  try{ sessao=JSON.parse(sessionStorage.getItem(SESSAO_KEY)); }catch(e){}
+  if(sessao && sessao.nome && sessao.perfil && api.temSessao()){
+    aplicarSessao(sessao);
+    exigirNovaSenha();
+    carregar();
+  }
+})();
+</script>
+
+<!-- MODAL AVISOS POPUP (auto-show on login) -->
+<div class="modal-overlay" id="modal-avisos-popup">
+  <div class="modal-box" style="max-width:480px">
+    <h3 id="avisos-popup-titulo" style="font-size:18px;margin-bottom:16px">🔔 Avisos</h3>
+    <div id="avisos-popup-lista" style="max-height:320px;overflow-y:auto;margin:-8px 0"></div>
+    <div style="display:flex;gap:8px;margin-top:20px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-avisos-popup')">Fechar</button>
+      <button class="btn btn-amber" onclick="marcarTodosLidosAvisos()">✓ Marcar todos como lido</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL NOVO AVISO (ADM) -->
+<div class="modal-overlay" id="modal-novo-aviso">
+  <div class="modal-box" style="max-width:440px">
+    <h3 style="font-size:18px;margin-bottom:20px">✉️ Novo Aviso</h3>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <label class="field-label">Destinatário</label>
+        <select class="input" id="f-aviso-dest"></select>
+      </div>
+      <div>
+        <label class="field-label">Mensagem</label>
+        <textarea class="input" id="f-aviso-msg" rows="3" placeholder="Escreva a mensagem..."></textarea>
+      </div>
+      <div>
+        <label class="field-label">Vincular a uma obra (opcional)</label>
+        <select class="input" id="f-aviso-obra"></select>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:20px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="fecharModal('modal-novo-aviso')">Cancelar</button>
+      <button class="btn btn-amber" onclick="enviarAvisoAdm()">Enviar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL RELATÓRIO -->
+<div class="modal-overlay" id="modal-relatorio" style="z-index:600">
+  <div class="modal-box" style="max-width:780px;max-height:90vh;overflow-y:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h3 style="font-size:22px">📊 Relatório Quinzenal</h3>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-green no-print" onclick="imprimirRelatorio()">⬇️ Baixar PDF</button>
+        <button class="btn btn-ghost no-print" onclick="fecharModal('modal-relatorio')">✕ Fechar</button>
+      </div>
+    </div>
+    <div id="relatorio-print"></div>
+  </div>
+</div>
+</body>
+</html>
